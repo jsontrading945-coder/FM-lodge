@@ -1,7 +1,7 @@
 {
-  "name": "gs-hotel-backend",
+  "name": "fm-lodge-backend",
   "version": "1.0.0",
-  "description": "Shared backend for GS Hotel - User, Admin, and Controller frontends",
+  "description": "Shared backend for FM-Lodge - User, Admin, and Controller frontends",
   "main": "src/server.js",
   "type": "commonjs",
   "scripts": {

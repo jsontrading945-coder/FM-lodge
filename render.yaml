@@ -1,13 +1,13 @@
 databases:
-  - name: gs-hotel-db
+  - name: fm-lodge-db
     plan: free
-    databaseName: gs_hotel
-    user: gs_hotel_user
+    databaseName: fm_lodge
+    user: fm_lodge_user
 
 services:
   # Shared backend API used by all three frontends
   - type: web
-    name: gs-hotel-backend
+    name: fm-lodge-backend
     runtime: node
     plan: free
     rootDir: backend
@@ -19,10 +19,10 @@ services:
         value: production
       - key: DATABASE_URL
         fromDatabase:
-          name: gs-hotel-db
+          name: fm-lodge-db
           property: connectionString
       - key: ALLOWED_ORIGINS
-        value: https://gs-hotel-user.onrender.com,https://gs-hotel-admin.onrender.com,https://gs-hotel-controller.onrender.com
+        value: https://fm-lodge-user.onrender.com,https://fm-lodge-admin.onrender.com,https://fm-lodge-controller.onrender.com
       - key: JWT_SECRET
         generateValue: true
       # Selcom mobile payments - fill these in the Render dashboard (never commit them)
@@ -35,14 +35,14 @@ services:
       - key: SELCOM_BASE_URL
         value: https://apigw.selcommobile.com
       - key: PUBLIC_BACKEND_URL
-        value: https://gs-hotel-backend.onrender.com
+        value: https://fm-lodge-backend.onrender.com
       # Google sign-in for guests
       - key: GOOGLE_CLIENT_ID
         sync: false
 
   # Guest-facing site: Home, About, Services, News, Contact, Profile
   - type: web
-    name: gs-hotel-user
+    name: fm-lodge-user
     runtime: static
     plan: free
     rootDir: user-frontend
@@ -50,7 +50,7 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        value: https://gs-hotel-backend.onrender.com
+        value: https://fm-lodge-backend.onrender.com
       - key: VITE_GOOGLE_CLIENT_ID
         sync: false
     routes:
@@ -60,7 +60,7 @@ services:
 
   # Admin panel: rooms, customers, orders, feedback, news
   - type: web
-    name: gs-hotel-admin
+    name: fm-lodge-admin
     runtime: static
     plan: free
     rootDir: admin-frontend
@@ -68,7 +68,7 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        value: https://gs-hotel-backend.onrender.com
+        value: https://fm-lodge-backend.onrender.com
     routes:
       - type: rewrite
         source: /*
@@ -76,7 +76,7 @@ services:
 
   # Controller panel: approvals, room status, reports
   - type: web
-    name: gs-hotel-controller
+    name: fm-lodge-controller
     runtime: static
     plan: free
     rootDir: controller-frontend
@@ -84,7 +84,7 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        value: https://gs-hotel-backend.onrender.com
+        value: https://fm-lodge-backend.onrender.com
     routes:
       - type: rewrite
         source: /*

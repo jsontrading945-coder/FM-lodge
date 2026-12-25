@@ -1,4 +1,4 @@
--- GS Hotel database schema
+-- FM-Lodge database schema
 -- Shared by User, Admin, and Controller frontends
 
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
@@ -8,7 +8,7 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 -- but ordering a room requires at least a phone number.
 CREATE TABLE IF NOT EXISTS customers (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  customer_code VARCHAR(20) UNIQUE NOT NULL, -- human-friendly ID shown to the guest, e.g. GS-0001
+  customer_code VARCHAR(20) UNIQUE NOT NULL, -- human-friendly ID shown to the guest, e.g. FM-0001
   full_name VARCHAR(150),
   phone_number VARCHAR(30) NOT NULL,
   email VARCHAR(150),

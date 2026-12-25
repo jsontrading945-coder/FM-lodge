@@ -71,9 +71,9 @@ This repo includes a `render.yaml` Blueprint that provisions everything in one g
 1. Push this folder to a GitHub repository.
 2. In the Render dashboard, choose **New > Blueprint** and point it at your repo.
 3. Render will create:
-   - A free PostgreSQL database (`gs-hotel-db`)
-   - The backend as a Web Service (`gs-hotel-backend`)
-   - Three Static Sites: `gs-hotel-user`, `gs-hotel-admin`, `gs-hotel-controller`
+   - A free PostgreSQL database (`fm-lodge-db`)
+   - The backend as a Web Service (`fm-lodge-backend`)
+   - Three Static Sites: `fm-lodge-user`, `fm-lodge-admin`, `fm-lodge-controller`
 4. After the first deploy, open the backend's **Shell** tab in Render and run:
    ```bash
    npm run migrate
@@ -81,7 +81,7 @@ This repo includes a `render.yaml` Blueprint that provisions everything in one g
    ```
 5. If your service URLs differ from the defaults in `render.yaml` (Render appends a random
    suffix in some cases), update:
-   - `ALLOWED_ORIGINS` on `gs-hotel-backend` to match your actual frontend URLs
+   - `ALLOWED_ORIGINS` on `fm-lodge-backend` to match your actual frontend URLs
    - `VITE_API_URL` on each frontend to match your actual backend URL
    then trigger a redeploy of the affected services.
 
@@ -137,7 +137,7 @@ be added later with a service like Cloudinary or an S3-compatible bucket if need
 ## Guest accounts (separate from staff accounts)
 
 For now, guests are identified by phone number (an ID is generated automatically, e.g.
-`GS-0001`). Creating a full account with email/password or Google sign-in is optional and
+`FM-0001`). Creating a full account with email/password or Google sign-in is optional and
 stubbed for future upgrade — see `backend/src/routes/customers.js`. This is separate from
 the staff login system described above.
 
@@ -149,7 +149,7 @@ phone through Selcom, then confirms the result with Selcom before marking the ro
 Guests can still choose "Pay later at the front desk".
 
 1. Open a Selcom merchant / checkout API account and get your **API key, API secret and vendor (till) number**.
-2. In Render -> `gs-hotel-backend` -> Environment, add `SELCOM_API_KEY`, `SELCOM_API_SECRET`,
+2. In Render -> `fm-lodge-backend` -> Environment, add `SELCOM_API_KEY`, `SELCOM_API_SECRET`,
    `SELCOM_VENDOR`, and set `SELCOM_BASE_URL` to the gateway URL Selcom gives you
    (test first, live later). Set `PUBLIC_BACKEND_URL` to your backend's own URL.
 3. Ask Selcom to confirm the payment notification URL: `https://<your-backend>/api/payments/webhook`.
@@ -161,9 +161,9 @@ Room bookings only for now; drink and food orders are still paid on delivery.
 
 ### "Continue with Google" for guests
 1. Google Cloud Console -> APIs & Services -> Credentials -> **Create OAuth client ID** (type: Web application).
-2. Under **Authorized JavaScript origins** add your guest site URL (for example `https://gs-hotel-user.onrender.com`).
+2. Under **Authorized JavaScript origins** add your guest site URL (for example `https://fm-lodge-user.onrender.com`).
 3. Copy the Client ID. Set it as `GOOGLE_CLIENT_ID` on the backend **and** as `VITE_GOOGLE_CLIENT_ID`
-   on the guest site (`gs-hotel-user`), then redeploy both.
+   on the guest site (`fm-lodge-user`), then redeploy both.
 Until both are set, the Google button stays hidden.
 
 ### Site settings (Admin panel -> Site settings)
@@ -180,7 +180,7 @@ first controller. Usernames are not case-sensitive, so phone auto-capitalisation
 
 ### Moving to a new computer
 ```
-git clone https://github.com/<your-account>/gs-hotel.git
+git clone https://github.com/<your-account>/fm-lodge.git
 ```
 Copy the contents of this project over the cloned folder, then `git add .`, `git commit`, `git push`.
 Render redeploys automatically.

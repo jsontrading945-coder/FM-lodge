@@ -9,12 +9,12 @@ export function CustomerProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const stored = storage.get('gs_customer');
+    const stored = storage.get('fm_customer');
     if (stored) {
       try {
         setCustomer(JSON.parse(stored));
       } catch {
-        storage.remove('gs_customer');
+        storage.remove('fm_customer');
       }
     }
     setLoading(false);
@@ -22,7 +22,7 @@ export function CustomerProvider({ children }) {
 
   const remember = (result) => {
     setCustomer(result);
-    storage.set('gs_customer', JSON.stringify(result));
+    storage.set('fm_customer', JSON.stringify(result));
     return result;
   };
 
@@ -36,7 +36,7 @@ export function CustomerProvider({ children }) {
 
   const logout = () => {
     setCustomer(null);
-    storage.remove('gs_customer');
+    storage.remove('fm_customer');
   };
 
   return (

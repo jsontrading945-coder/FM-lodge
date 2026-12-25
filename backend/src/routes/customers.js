@@ -5,7 +5,7 @@ const pool = require('../config/db');
 const { requireAuth } = require('../middleware/auth');
 const { verifyGoogleCredential } = require('../lib/google');
 
-// Generates a simple human-friendly customer code like GS-0001
+// Generates a simple human-friendly customer code like FM-0001
 async function nextCustomerCode(client) {
   const result = await client.query('SELECT COUNT(*) FROM customers');
   const count = parseInt(result.rows[0].count, 10) + 1;

@@ -2,7 +2,7 @@ const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:4000';
 
 function getToken() {
   try {
-    return localStorage.getItem('gs_staff_token');
+    return localStorage.getItem('fm_staff_token');
   } catch {
     return null;
   }
@@ -23,8 +23,8 @@ async function request(path, options = {}) {
     if (token) {
       // A token was sent and rejected: the session really expired.
       try {
-        localStorage.removeItem('gs_staff_token');
-        localStorage.removeItem('gs_staff_account');
+        localStorage.removeItem('fm_staff_token');
+        localStorage.removeItem('fm_staff_account');
       } catch {
         /* storage unusable */
       }

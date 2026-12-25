@@ -4,11 +4,11 @@ import { storage } from '../utils/storage';
 const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => storage.get('gs_theme') || 'light');
+  const [theme, setTheme] = useState(() => storage.get('fm_theme') || 'light');
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    storage.set('gs_theme', theme);
+    storage.set('fm_theme', theme);
   }, [theme]);
 
   const toggleTheme = () => setTheme((t) => (t === 'light' ? 'dark' : 'light'));

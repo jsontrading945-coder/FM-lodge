@@ -24,13 +24,13 @@ export function AuthProvider({ children }) {
     const storage = safeStorage();
     if (storage) {
       try {
-        const stored = storage.getItem('gs_staff_account');
-        const token = storage.getItem('gs_staff_token');
+        const stored = storage.getItem('fm_staff_account');
+        const token = storage.getItem('fm_staff_token');
         if (stored && token) setAccount(JSON.parse(stored));
       } catch {
         try {
-          storage.removeItem('gs_staff_account');
-          storage.removeItem('gs_staff_token');
+          storage.removeItem('fm_staff_account');
+          storage.removeItem('fm_staff_token');
         } catch {
           /* storage unusable - continue logged out */
         }
@@ -42,8 +42,8 @@ export function AuthProvider({ children }) {
   const updateSession = (token, nextAccount) => {
     const storage = safeStorage();
     if (storage) {
-      storage.setItem('gs_staff_token', token);
-      storage.setItem('gs_staff_account', JSON.stringify(nextAccount));
+      storage.setItem('fm_staff_token', token);
+      storage.setItem('fm_staff_account', JSON.stringify(nextAccount));
     }
     setAccount(nextAccount);
   };
@@ -57,8 +57,8 @@ export function AuthProvider({ children }) {
   const logout = () => {
     const storage = safeStorage();
     if (storage) {
-      storage.removeItem('gs_staff_token');
-      storage.removeItem('gs_staff_account');
+      storage.removeItem('fm_staff_token');
+      storage.removeItem('fm_staff_account');
     }
     setAccount(null);
   };

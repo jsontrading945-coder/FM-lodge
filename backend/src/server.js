@@ -23,7 +23,7 @@ const PORT = process.env.PORT || 4000;
 
 // Allow the three separately-deployed frontends to call this shared backend.
 // Set ALLOWED_ORIGINS as a comma-separated list in Render env vars, e.g.
-// https://gs-hotel-user.onrender.com,https://gs-hotel-admin.onrender.com,https://gs-hotel-controller.onrender.com
+// https://fm-lodge-user.onrender.com,https://fm-lodge-admin.onrender.com,https://fm-lodge-controller.onrender.com
 const allowedOrigins = process.env.ALLOWED_ORIGINS
   ? process.env.ALLOWED_ORIGINS.split(',').map((o) => o.trim())
   : ['http://localhost:5173', 'http://localhost:5174', 'http://localhost:5175'];

@@ -13,7 +13,7 @@ const pool = process.env.DATABASE_URL
       port: process.env.DB_PORT || 5432,
       user: process.env.DB_USER || 'postgres',
       password: process.env.DB_PASSWORD || 'postgres',
-      database: process.env.DB_NAME || 'gs_hotel',
+      database: process.env.DB_NAME || 'fm_lodge',
     });
 
 pool.on('error', (err) => {
