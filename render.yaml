@@ -44,7 +44,6 @@ services:
   - type: web
     name: fm-lodge-user
     runtime: static
-    plan: free
     rootDir: user-frontend
     buildCommand: npm install && npm run build
     staticPublishPath: dist
@@ -62,7 +61,6 @@ services:
   - type: web
     name: fm-lodge-admin
     runtime: static
-    plan: free
     rootDir: admin-frontend
     buildCommand: npm install && npm run build
     staticPublishPath: dist
@@ -78,7 +76,6 @@ services:
   - type: web
     name: fm-lodge-controller
     runtime: static
-    plan: free
     rootDir: controller-frontend
     buildCommand: npm install && npm run build
     staticPublishPath: dist
