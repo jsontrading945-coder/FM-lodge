@@ -167,8 +167,10 @@ Room bookings only for now; drink and food orders are still paid on delivery.
 Until both are set, the Google button stays hidden.
 
 ### Site settings (Admin panel -> Site settings)
-Admins can change the rotating homepage photos (up to 7), the year shown in the footer
-(leave empty for the current year), the contact phone and the location.
+Admins can change the homepage slogan, rotating homepage photos (up to 7), the year shown in the footer
+(leave empty for the current year), the contact phone and the location. Admins can upload photos for
+the homepage, rooms and news posts with Cloudinary. Set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`
+and `CLOUDINARY_API_SECRET` in the backend environment to enable uploads.
 
 ### Database changes apply automatically
 The backend now updates its own database tables every time it starts, so no Shell or manual

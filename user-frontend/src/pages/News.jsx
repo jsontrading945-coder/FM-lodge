@@ -45,6 +45,9 @@ export default function News() {
                     </p>
                     <h3>{post.title}</h3>
                     <p className="news-body">{post.body}</p>
+                    {post.photo_url && (
+                      <img src={post.photo_url} alt={post.title} style={{ maxWidth: '100%', borderRadius: 8 }} />
+                    )}
                   </div>
                 </article>
               ))}

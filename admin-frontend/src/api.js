@@ -78,6 +78,8 @@ export const api = {
   getNews: () => request('/news'),
   postNews: (payload) => request('/news', json('POST', payload)),
 
+  getUploadSignature: () => request('/uploads/signature'),
+
   // Site settings (hero photos, footer year, contact details)
   getSettings: () => request('/settings'),
   saveSettings: (payload) => request('/settings', json('PUT', payload)),

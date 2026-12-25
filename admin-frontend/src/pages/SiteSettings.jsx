@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Plus, Trash2, Save } from 'lucide-react';
 import { api } from '../api';
+import ImageUpload from '../components/ImageUpload';
 
 const MAX_PHOTOS = 7;
 
 export default function SiteSettings() {
   const [photos, setPhotos] = useState(['']);
+  const [slogan, setSlogan] = useState('');
   const [year, setYear] = useState('');
   const [phone, setPhone] = useState('');
   const [location, setLocation] = useState('');
@@ -19,6 +21,7 @@ export default function SiteSettings() {
       .getSettings()
       .then((s) => {
         setPhotos(s.hero_photos && s.hero_photos.length ? s.hero_photos : ['']);
+        setSlogan(s.slogan || '');
         setYear(s.footer_year || '');
         setPhone(s.contact_phone || '');
         setLocation(s.location || '');
@@ -39,6 +42,7 @@ export default function SiteSettings() {
     try {
       await api.saveSettings({
         hero_photos: photos.map((p) => p.trim()).filter(Boolean),
+        slogan,
         footer_year: year,
         contact_phone: phone,
         location,
@@ -100,6 +104,10 @@ export default function SiteSettings() {
             ))}
           </div>
 
+          {filled < MAX_PHOTOS && (
+            <ImageUpload onUploaded={(url) => setPhotos((list) => [...list.filter((p) => p.trim()), url])} />
+          )}
+
           {photos.length < MAX_PHOTOS && (
             <button type="button" className="btn btn-outline btn-sm" onClick={addPhoto}>
               <Plus size={14} /> Add another photo
@@ -110,6 +118,10 @@ export default function SiteSettings() {
         <div className="card settings-card">
           <h3 className="account-title">Footer &amp; contact</h3>
           <div className="settings-grid">
+            <label className="field settings-wide">
+              <span>Slogan</span>
+              <input value={slogan} onChange={(e) => setSlogan(e.target.value)} maxLength={120} required />
+            </label>
             <label className="field">
               <span>Year shown at the bottom of the site</span>
               <input value={year} onChange={(e) => setYear(e.target.value)} placeholder="e.g. 2026" maxLength={20} />

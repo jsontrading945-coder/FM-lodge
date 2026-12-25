@@ -194,3 +194,7 @@ button {
 [data-theme='dark'] body {
   background: var(--color-bg);
 }
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}

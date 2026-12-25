@@ -39,6 +39,12 @@ services:
       # Google sign-in for guests
       - key: GOOGLE_CLIENT_ID
         sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
 
   # Guest-facing site: Home, About, Services, News, Contact, Profile
   - type: web

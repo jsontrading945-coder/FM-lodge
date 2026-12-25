@@ -6,6 +6,7 @@ const { requireAuth } = require('../middleware/auth');
 const MAX_HERO_PHOTOS = 7;
 const DEFAULTS = {
   hero_photos: [], // empty -> the site falls back to its built-in photos
+  slogan: 'Stay Close To Nature Sleep In Comfort',
   footer_year: '', // empty -> the site shows the current year automatically
   contact_phone: '+255 700 000 000',
   location: 'Mkonze, Dodoma, Tanzania',
@@ -46,6 +47,11 @@ router.put('/', requireAuth(['admin', 'controller']), async (req, res) => {
       return res.status(400).json({ error: 'Each photo must be a full link starting with http:// or https://' });
     }
     updates.hero_photos = cleaned;
+  }
+  if ('slogan' in body) {
+    const v = String(body.slogan).trim();
+    if (!v || v.length > 120) return res.status(400).json({ error: 'Slogan must be 1 to 120 characters' });
+    updates.slogan = v;
   }
   if ('footer_year' in body) {
     const v = String(body.footer_year).trim();

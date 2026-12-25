@@ -4,6 +4,33 @@ const bcrypt = require('bcryptjs');
 const pool = require('../config/db');
 const { requireAuth } = require('../middleware/auth');
 const { verifyGoogleCredential } = require('../lib/google');
+const { toMsisdn } = require('../lib/selcom');
+
+function normalizePhone(value) {
+  const raw = String(value || '').trim();
+  try {
+    return `+${toMsisdn(raw)}`;
+  } catch {
+    const digits = raw.replace(/\D/g, '');
+    return raw.startsWith('+') && digits.length >= 8 && digits.length <= 15 ? `+${digits}` : null;
+  }
+}
+
+router.use((req, res, next) => {
+  if (req.body && req.body.phone_number) {
+    req.body.phone_number = normalizePhone(req.body.phone_number);
+    if (!req.body.phone_number) return res.status(400).json({ error: 'Enter a valid phone number' });
+  }
+  const send = res.json.bind(res);
+  res.json = (body) => {
+    if (body && body.password_hash !== undefined) {
+      const { password_hash, ...safe } = body;
+      return send(safe);
+    }
+    return send(body);
+  };
+  next();
+});
 
 // Generates a simple human-friendly customer code like FM-0001
 async function nextCustomerCode(client) {
@@ -44,8 +71,8 @@ router.post('/identify', async (req, res) => {
 
     const code = await nextCustomerCode(client);
     const inserted = await client.query(
-      `INSERT INTO customers (customer_code, phone_number, full_name)
-       VALUES ($1, $2, $3) RETURNING *`,
+      `INSERT INTO customers (customer_code, phone_number, full_name, has_account)
+       VALUES ($1, $2, $3, TRUE) RETURNING *`,
       [code, phone_number, full_name || null]
     );
     res.status(201).json(inserted.rows[0]);

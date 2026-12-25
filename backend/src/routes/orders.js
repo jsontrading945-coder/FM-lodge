@@ -68,6 +68,12 @@ router.patch('/:id/pay', requireAuth(['admin', 'controller']), async (req, res) 
       return res.status(404).json({ error: 'Order not found' });
     }
     const order = orderResult.rows[0];
+    await client.query(
+      `INSERT INTO payments (order_id, gateway_order_id, amount, status, channel)
+       SELECT $1::uuid, 'DESK-' || $1::text, $2::numeric, 'paid', 'front desk'
+       WHERE NOT EXISTS (SELECT 1 FROM payments WHERE order_id = $1::uuid AND status = 'paid')`,
+      [order.id, order.total_price]
+    );
     if (order.room_id) {
       await client.query(`UPDATE rooms SET status = 'paid', updated_at = now() WHERE id = $1`, [order.room_id]);
     }
@@ -114,7 +120,8 @@ router.patch('/:id/complete', requireAuth(['admin', 'controller']), async (req, 
 router.get('/', requireAuth(['admin', 'controller']), async (req, res) => {
   try {
     const result = await pool.query(`
-      SELECT o.*, r.room_number, c.customer_code, c.full_name, c.phone_number
+      SELECT o.*, r.room_number, c.customer_code, c.full_name, c.phone_number,
+        (SELECT payment_code FROM payments p WHERE p.order_id = o.id AND p.status = 'paid' LIMIT 1) AS payment_code
       FROM orders o
       LEFT JOIN rooms r ON o.room_id = r.id
       LEFT JOIN customers c ON o.customer_id = c.id

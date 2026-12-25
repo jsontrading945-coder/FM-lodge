@@ -11,7 +11,7 @@ const FALLBACK_PHOTOS = [
 ];
 
 export default function Hero() {
-  const { hero_photos, location } = useSettings();
+  const { hero_photos, location, slogan } = useSettings();
   const photos = hero_photos && hero_photos.length > 0 ? hero_photos : FALLBACK_PHOTOS;
   const [index, setIndex] = useState(0);
 
@@ -38,7 +38,7 @@ export default function Hero() {
           Welcome to <span>FM Lodge</span>
         </h1>
         <p className="hero-sub">
-          A room for every reason to stay — book in moments, settle in, and let the rest take care of itself.
+          {slogan}
         </p>
         <div className="hero-actions">
           <Link to="/services" className="btn btn-primary">

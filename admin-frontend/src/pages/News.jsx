@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { api } from '../api';
+import ImageUpload from '../components/ImageUpload';
 
 export default function News() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
+  const [photo, setPhoto] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   const load = () => {
@@ -21,9 +23,10 @@ export default function News() {
     if (!title.trim() || !body.trim()) return;
     setSubmitting(true);
     try {
-      await api.postNews({ title, body });
+      await api.postNews({ title, body, photo_url: photo || null });
       setTitle('');
       setBody('');
+      setPhoto('');
       load();
     } finally {
       setSubmitting(false);
@@ -48,6 +51,8 @@ export default function News() {
           <span>Body</span>
           <textarea rows={3} value={body} onChange={(e) => setBody(e.target.value)} required />
         </label>
+        <ImageUpload onUploaded={setPhoto} />
+        {photo && <img src={photo} alt="" width="120" />}
         <button className="btn btn-primary" disabled={submitting}>
           <Plus size={16} /> {submitting ? 'Posting…' : 'Post update'}
         </button>

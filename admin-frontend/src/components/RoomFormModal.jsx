@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { X, Plus, Trash2 } from 'lucide-react';
 import { api } from '../api';
+import ImageUpload from './ImageUpload';
 
 const MAX_PHOTOS = 7;
 
@@ -131,6 +132,9 @@ export default function RoomFormModal({ mode, room, onClose, onDone }) {
                   <button type="button" className="btn btn-outline btn-sm photo-add-btn" onClick={addPhotoField}>
                     <Plus size={14} /> Add another photo
                   </button>
+                )}
+                {photoUrls.filter((u) => u.trim()).length < MAX_PHOTOS && (
+                  <ImageUpload onUploaded={(url) => setPhotoUrls((urls) => [...urls.filter((u) => u.trim()), url])} />
                 )}
                 <p className="photo-hint">Up to {MAX_PHOTOS} photos so guests can see every part of the room.</p>
               </div>

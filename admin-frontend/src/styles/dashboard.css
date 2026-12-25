@@ -719,3 +719,7 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}

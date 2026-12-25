@@ -177,3 +177,8 @@ CREATE TABLE IF NOT EXISTS payments (
   updated_at TIMESTAMPTZ DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS idx_payments_order ON payments(order_id);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_customers_phone ON customers(phone_number);
+CREATE SEQUENCE IF NOT EXISTS payment_code_seq;
+ALTER TABLE payments ADD COLUMN IF NOT EXISTS payment_code VARCHAR(20) UNIQUE
+  DEFAULT ('PAY-' || lpad(nextval('payment_code_seq')::text, 6, '0'));
