@@ -42,6 +42,9 @@ export default function Hero() {
         <p className="hero-sub">
           {t(slogan)}
         </p>
+        <p className="hero-sub">
+          {t('FM Lodge is very close to the SGR railway station in Dodoma city.')}
+        </p>
         <div className="hero-actions">
           <Link to="/services" className="btn btn-primary">
             {t("Browse Rooms")} <ArrowRight size={16} />

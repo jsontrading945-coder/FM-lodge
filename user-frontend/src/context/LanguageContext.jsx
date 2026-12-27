@@ -5,11 +5,11 @@ import SW from './swahili';
 const LanguageContext = createContext(null);
 
 export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState(() => storage.get('fm_lang') || 'en');
+  const [lang, setLang] = useState(() => storage.get('fm_lang_v2') || 'sw');
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    storage.set('fm_lang', lang);
+    storage.set('fm_lang_v2', lang);
   }, [lang]);
 
   const toggleLang = () => setLang((l) => (l === 'en' ? 'sw' : 'en'));

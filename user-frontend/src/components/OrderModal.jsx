@@ -165,27 +165,24 @@ export default function OrderModal({ room, onClose, onSuccess }) {
 
         {step === 'choose' && (
           <>
-            <p className="eyebrow">{t("Room No.")} {room.room_number}</p>
-            <h3 className="modal-title">{isPreOrder ? t("Pre-order received") : t("Order received")}</h3>
+            <p className="eyebrow">{t('Room No.')} {room.room_number}</p>
+            <h3 className="modal-title">{t('Sorry!')}</h3>
             <p className="modal-sub">
-              {t("Your customer ID is")} <strong>{code}</strong>. {t("Total to pay:")} <strong>TZS {total}</strong>.
+              {t('Our online payment system is still being built. Please contact RECEPTION FM LODGE to complete your payment.')}
+            </p>
+            <p className="modal-sub">
+              {t('Your customer ID is')} <strong>{code}</strong>. {t('Total to pay:')} <strong>TZS {total}</strong>.
             </p>
 
             <div className="modal-form">
-              <label className="modal-field">
-                <span><Smartphone size={14} /> {t("Mobile money number")}</span>
-                <input type="tel" value={payPhone} onChange={(e) => setPayPhone(e.target.value)} placeholder="e.g. 0712 345 678" />
-              </label>
-
-              {error && <p className="modal-error">{t(error)}</p>}
-
-              <button className="btn btn-primary" onClick={startPayment} disabled={submitting || !payPhone.trim()}>
-                {submitting ? t("Sending request…") : <>{t('Pay now')}: TZS {total}</>}
-              </button>
-              <button className="btn btn-secondary" onClick={() => setStep('later')}>
-                {t("Pay later at the front desk")}
-              </button>
-              <p className="pay-note">{t("Mobile payments are processed securely by Selcom.")}</p>
+              <a
+                className="btn btn-primary"
+                href="tel:+255672488709"
+                style={{ justifyContent: 'center', textAlign: 'center' }}
+              >
+                {t('Contact Reception')}: +255 672 488 709 (Yas)
+              </a>
+              <button className="btn btn-secondary" onClick={onClose}>{t('Close')}</button>
             </div>
           </>
         )}

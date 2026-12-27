@@ -109,6 +109,9 @@ export default {
   "Pay now": "Lipa sasa",
   "Paid. Room": "Imelipiwa. Chumba",
   "Online payment is not available yet. Please pay at the front desk.": "Malipo ya mtandaoni bado hayapatikani. Tafadhali lipa mapokezi.",
+  "Sorry!": "Samahani!",
+  "Our online payment system is still being built. Please contact RECEPTION FM LODGE to complete your payment.": "Mfumo wetu wa malipo ya mtandaoni bado unatengenezwa. Tafadhali wasiliana na MAPOKEZI FM LODGE ili kukamilisha malipo yako.",
+  "Contact Reception": "Wasiliana na Mapokezi",
   "See all rooms": "Ona vyumba vyote",
   "Sign out and sign in again to edit your account.": "Ondoka kisha uingie tena ili kuhariri akaunti.",
   "Saved": "Imehifadhiwa",
@@ -126,5 +129,6 @@ export default {
   "See replies on the Profile page using the same phone number.": "Ona majibu kwenye Wasifu kwa namba hiyo hiyo ya simu.",
   "Delete account": "Futa akaunti",
   "Delete your account? This cannot be undone.": "Futa akaunti yako? Hatua hii haiwezi kutenduliwa.",
-  "You still have an active booking. Please contact the front desk.": "Bado una oda inayoendelea. Tafadhali wasiliana na mapokezi."
+  "You still have an active booking. Please contact the front desk.": "Bado una oda inayoendelea. Tafadhali wasiliana na mapokezi.",
+  "FM Lodge is very close to the SGR railway station in Dodoma city.": "FM Lodge ipo karibu sana na kituo cha treni ya SGR jijini Dodoma."
 };
