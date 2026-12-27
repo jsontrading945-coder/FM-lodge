@@ -63,6 +63,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/payments', paymentsRoutes);
 app.use('/api/uploads', require('./routes/uploads'));
+app.use('/api/me', require('./routes/me'));
+app.use('/api/media', require('./routes/media'));
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });

@@ -27,8 +27,12 @@ export function CustomerProvider({ children }) {
   };
 
   // customer_id lets a Google guest (who has no phone yet) attach one to the same account.
-  const identify = async (phone_number, full_name, customer_id) =>
-    remember(await api.identifyCustomer({ phone_number, full_name, customer_id }));
+  const identify = async (phone_number, full_name, customer_id, password) => {
+    const result = await api.identifyCustomer({ phone_number, full_name, customer_id, password });
+    return result.locked ? result : remember(result);
+  };
+
+  const updateProfile = async (payload) => remember(await api.updateMe(customer.token, payload));
 
   const register = async (payload) => remember(await api.registerCustomer(payload));
 
@@ -40,7 +44,7 @@ export function CustomerProvider({ children }) {
   };
 
   return (
-    <CustomerContext.Provider value={{ customer, loading, identify, register, loginWithGoogle, logout }}>
+    <CustomerContext.Provider value={{ customer, loading, identify, register, updateProfile, loginWithGoogle, logout }}>
       {children}
     </CustomerContext.Provider>
   );

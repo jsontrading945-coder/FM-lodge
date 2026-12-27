@@ -182,3 +182,13 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_customers_phone ON customers(phone_number)
 CREATE SEQUENCE IF NOT EXISTS payment_code_seq;
 ALTER TABLE payments ADD COLUMN IF NOT EXISTS payment_code VARCHAR(20) UNIQUE
   DEFAULT ('PAY-' || lpad(nextval('payment_code_seq')::text, 6, '0'));
+
+ALTER TABLE customers ADD COLUMN IF NOT EXISTS avatar TEXT;
+ALTER TABLE feedback ADD COLUMN IF NOT EXISTS sender_name VARCHAR(150);
+ALTER TABLE feedback ADD COLUMN IF NOT EXISTS sender_phone VARCHAR(30);
+CREATE TABLE IF NOT EXISTS media (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  url TEXT NOT NULL,
+  public_id TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT now()
+);

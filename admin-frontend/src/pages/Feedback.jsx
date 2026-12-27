@@ -43,6 +43,7 @@ export default function Feedback() {
                 <span className="cell-strong">{f.customer_code || 'Anonymous guest'}</span>
                 <span className="feedback-date">{new Date(f.created_at).toLocaleDateString()}</span>
               </div>
+              <p><strong>{f.sender_name || f.full_name}</strong> {f.sender_phone || f.phone_number}</p>
               <p className="feedback-message">{f.message}</p>
 
               {f.admin_response ? (

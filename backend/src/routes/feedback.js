@@ -2,18 +2,27 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../config/db');
 const { requireAuth } = require('../middleware/auth');
+const { normalizePhone } = require('../lib/customer');
 
 // POST /api/feedback - customer submits feedback (Contact tab)
 router.post('/', async (req, res) => {
-  const { customer_id, message } = req.body;
-  if (!message) return res.status(400).json({ error: 'message is required' });
-
+  const { full_name, phone_number, message } = req.body;
+  const phone = normalizePhone(phone_number);
+  if (!full_name?.trim() || !phone || !message?.trim())
+    return res.status(400).json({ error: 'Name, valid phone number and message are required' });
   try {
-    const result = await pool.query(
-      `INSERT INTO feedback (customer_id, message) VALUES ($1, $2) RETURNING *`,
-      [customer_id || null, message]
+    const c = await pool.query(
+      `INSERT INTO customers (customer_code, phone_number, full_name, has_account)
+       VALUES ((SELECT 'FM-' || lpad((COUNT(*) + 1)::text, 4, '0') FROM customers), $1, $2, TRUE)
+       ON CONFLICT (phone_number) DO UPDATE SET full_name = COALESCE(customers.full_name, EXCLUDED.full_name)
+       RETURNING id`,
+      [phone, full_name.trim()] 
     );
-    res.status(201).json(result.rows[0]);
+    await pool.query(
+      'INSERT INTO feedback (customer_id, message, sender_name, sender_phone) VALUES ($1, $2, $3, $4)',
+      [c.rows[0].id, message.trim(), full_name.trim(), phone]
+    );
+    res.status(201).json({ ok: true });
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Failed to submit feedback' });

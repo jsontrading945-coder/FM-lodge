@@ -79,6 +79,10 @@ export const api = {
   postNews: (payload) => request('/news', json('POST', payload)),
 
   getUploadSignature: () => request('/uploads/signature'),
+  getMedia: () => request('/media'),
+  addMedia: (p) => request('/media', json('POST', p)),
+  replaceMedia: (id, p) => request(`/media/${id}`, json('PUT', p)),
+  deleteMedia: (id) => request(`/media/${id}`, { method: 'DELETE' }),
 
   // Site settings (hero photos, footer year, contact details)
   getSettings: () => request('/settings'),

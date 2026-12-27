@@ -10,6 +10,7 @@ const LINKS = [
   { to: '/orders', label: 'Orders', icon: ClipboardList },
   { to: '/feedback', label: 'Feedback', icon: MessageSquare },
   { to: '/news', label: 'News & Updates', icon: Newspaper },
+  { to: '/media', label: 'Pictures', icon: Newspaper },
   { to: '/settings', label: 'Site settings', icon: SlidersHorizontal },
 ];
 

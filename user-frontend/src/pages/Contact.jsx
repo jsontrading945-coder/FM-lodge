@@ -12,6 +12,8 @@ export default function Contact() {
   const { customer } = useCustomer();
   const settings = useSettings();
   const [message, setMessage] = useState('');
+  const [name, setName] = useState(customer?.full_name || '');
+  const [phone, setPhone] = useState(customer?.phone_number || '');
   const [status, setStatus] = useState('idle');
   const containerRef = useReveal();
 
@@ -20,7 +22,7 @@ export default function Contact() {
     if (!message.trim()) return;
     setStatus('sending');
     try {
-      await api.submitFeedback({ customer_id: customer?.id, message });
+      await api.submitFeedback({ full_name: name, phone_number: phone, message });
       setMessage('');
       setStatus('sent');
     } catch {
@@ -55,6 +57,15 @@ export default function Contact() {
           </div>
 
           <form className="contact-form reveal" onSubmit={handleSubmit}>
+            <label className="modal-field">
+              <span>{t('Full name')}</span>
+              <input required value={name} onChange={(e) => setName(e.target.value)} />
+            </label>
+            <label className="modal-field">
+              <span>{t('Phone number')}</span>
+              <input type="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} />
+            </label>
+            <p>{t('See replies on the Profile page using the same phone number.')}</p>
             <label className="modal-field">
               <span>{t("Your message")}</span>
               <textarea

@@ -51,6 +51,7 @@ export default function News() {
           <span>Body</span>
           <textarea rows={3} value={body} onChange={(e) => setBody(e.target.value)} required />
         </label>
+        <input type="url" placeholder="Picture URL" value={photo} onChange={(e) => setPhoto(e.target.value)} />
         <ImageUpload onUploaded={setPhoto} />
         {photo && <img src={photo} alt="" width="120" />}
         <button className="btn btn-primary" disabled={submitting}>

@@ -108,5 +108,19 @@ export default {
   "Close": "Funga",
   "Pay now": "Lipa sasa",
   "Paid. Room": "Imelipiwa. Chumba",
-  "Online payment is not available yet. Please pay at the front desk.": "Malipo ya mtandaoni bado hayapatikani. Tafadhali lipa mapokezi."
+  "Online payment is not available yet. Please pay at the front desk.": "Malipo ya mtandaoni bado hayapatikani. Tafadhali lipa mapokezi.",
+  "Sign out and sign in again to edit your account.": "Ondoka kisha uingie tena ili kuhariri akaunti.",
+  "Saved": "Imehifadhiwa",
+  "Edit account (optional)": "Hariri akaunti (si lazima)",
+  "New password": "Nenosiri jipya",
+  "Profile picture": "Picha ya wasifu",
+  "Save": "Hifadhi",
+  "My messages": "Ujumbe wangu",
+  "No messages yet.": "Hakuna ujumbe bado.",
+  "Reply": "Jibu",
+  "Waiting for reply": "Inasubiri jibu",
+  "Enter your password to sign in": "Weka nenosiri ili uingie",
+  "Password (only if you set one)": "Nenosiri (kama uliweka)",
+  "Email (optional)": "Barua pepe (si lazima)",
+  "See replies on the Profile page using the same phone number.": "Ona majibu kwenye Wasifu kwa namba hiyo hiyo ya simu."
 };

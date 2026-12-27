@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { UserRound, Phone, Mail, Lock, LogOut } from 'lucide-react';
 import { useCustomer } from '../context/CustomerContext';
 import GoogleSignIn from '../components/GoogleSignIn';
+import MyAccount from '../components/MyAccount';
 import { useReveal } from '../hooks/useReveal';
 import './Profile.css';
 
@@ -23,7 +24,8 @@ export default function Profile() {
     setError('');
     setSubmitting(true);
     try {
-      await identify(phone, name);
+      const r = await identify(phone, name, undefined, password);
+      if (r.locked) setError('Enter your password to sign in');
     } catch (err) {
       setError(err.message || 'Could not identify you. Please try again.');
     } finally {
@@ -70,7 +72,9 @@ export default function Profile() {
           <div className="container profile-card-wrap">
             <div className="profile-card reveal">
               <div className="profile-avatar">
-                <UserRound size={28} />
+                {customer.avatar
+                  ? <img src={customer.avatar} alt="" style={{ width: '100%', height: '100%', borderRadius: '50%' }} />
+                  : <UserRound size={28} />}
               </div>
               <h2>{customer.full_name || t(t("Guest"))}</h2>
               <p className="profile-code">ID: {customer.customer_code}</p>
@@ -85,6 +89,8 @@ export default function Profile() {
                   <Mail size={16} /> {customer.email}
                 </div>
               )}
+
+              <MyAccount />
 
               <button className="btn btn-secondary profile-logout" onClick={logout}>
                 <LogOut size={15} /> {t("Sign out")}
@@ -135,6 +141,10 @@ export default function Profile() {
                   <span><UserRound size={14} /> {t("Name (optional)")}</span>
                   <input type="text" value={name} onChange={(e) => setName(e.target.value)} />
                 </label>
+                <label className="modal-field">
+                  <span><Lock size={14} /> {t('Password (only if you set one)')}</span>
+                  <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+                </label>
                 {error && <p className="modal-error">{t(error)}</p>}
                 <button className="btn btn-primary profile-submit" disabled={submitting}>
                   {submitting ? t(t("Please wait…")) : t(t("Continue"))}
@@ -151,7 +161,7 @@ export default function Profile() {
                   <input type="text" value={name} onChange={(e) => setName(e.target.value)} />
                 </label>
                 <label className="modal-field">
-                  <span><Mail size={14} /> {t("Email")}</span>
+                  <span><Mail size={14} /> {t('Email (optional)')}</span>
                   <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
                 </label>
                 <label className="modal-field">

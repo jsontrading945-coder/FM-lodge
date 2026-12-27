@@ -4,30 +4,30 @@ const bcrypt = require('bcryptjs');
 const pool = require('../config/db');
 const { requireAuth } = require('../middleware/auth');
 const { verifyGoogleCredential } = require('../lib/google');
-const { toMsisdn } = require('../lib/selcom');
+const { signCustomer, normalizePhone } = require('../lib/customer');
 
-function normalizePhone(value) {
-  const raw = String(value || '').trim();
-  try {
-    return `+${toMsisdn(raw)}`;
-  } catch {
-    const digits = raw.replace(/\D/g, '');
-    return raw.startsWith('+') && digits.length >= 8 && digits.length <= 15 ? `+${digits}` : null;
+router.use(async (req, res, next) => {
+  const body = req.body || {};
+  if (body.phone_number) {
+    body.phone_number = normalizePhone(body.phone_number);
+    if (!body.phone_number) return res.status(400).json({ error: 'Enter a valid phone number' });
   }
-}
-
-router.use((req, res, next) => {
-  if (req.body && req.body.phone_number) {
-    req.body.phone_number = normalizePhone(req.body.phone_number);
-    if (!req.body.phone_number) return res.status(400).json({ error: 'Enter a valid phone number' });
+  if (req.path === '/register') {
+    try {
+      const found = await pool.query('SELECT password_hash FROM customers WHERE phone_number = $1', [body.phone_number]);
+      if (found.rows[0]?.password_hash) return res.status(409).json({ error: 'Account already exists. Please sign in.' });
+    } catch (err) {
+      return res.status(500).json({ error: 'Please try again' });
+    }
   }
   const send = res.json.bind(res);
-  res.json = (body) => {
-    if (body && body.password_hash !== undefined) {
-      const { password_hash, ...safe } = body;
-      return send(safe);
-    }
-    return send(body);
+  res.json = (row) => {
+    if (!row || row.password_hash === undefined) return send(row);
+    const { password_hash, ...safe } = row;
+    const ok = !password_hash || req.path === '/google' ||
+      (body.password && bcrypt.compareSync(body.password, password_hash));
+    if (!ok) return send({ id: safe.id, customer_code: safe.customer_code, phone_number: safe.phone_number, locked: true });
+    return send({ ...safe, has_password: !!password_hash, token: signCustomer(safe.id) });
   };
   next();
 });

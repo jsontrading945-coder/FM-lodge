@@ -8,6 +8,7 @@ import Customers from './pages/Customers';
 import Orders from './pages/Orders';
 import Feedback from './pages/Feedback';
 import News from './pages/News';
+import Media from './pages/Media';
 import Account from './pages/Account';
 import SiteSettings from './pages/SiteSettings';
 
@@ -29,6 +30,7 @@ export default function App() {
         <Route path="/orders" element={<Orders />} />
         <Route path="/feedback" element={<Feedback />} />
         <Route path="/news" element={<News />} />
+        <Route path="/media" element={<Media />} />
         <Route path="/settings" element={<SiteSettings />} />
         <Route path="/account" element={<Account />} />
       </Route>
