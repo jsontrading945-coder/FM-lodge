@@ -3,8 +3,8 @@ import { api } from '../api';
 
 // Used until (or if) the server answers, so the site never renders empty.
 const DEFAULTS = {
-  hero_photos: [],
   slogan: 'Stay Close To Nature Sleep In Comfort',
+  hero_photos: [],
   footer_year: '',
   contact_phone: '+255 700 000 000',
   location: 'Mkonze, Dodoma, Tanzania',

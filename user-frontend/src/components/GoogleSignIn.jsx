@@ -1,3 +1,4 @@
+import { useLang } from '../context/LanguageContext';
 import { useEffect, useRef } from 'react';
 
 const CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
@@ -25,6 +26,7 @@ function loadGoogleScript() {
 // "Continue with Google". Renders nothing until VITE_GOOGLE_CLIENT_ID is set,
 // so the guest site never shows a broken button.
 export default function GoogleSignIn({ onCredential, onError }) {
+  const { t } = useLang();
   const holder = useRef(null);
   const handlers = useRef({ onCredential, onError });
   handlers.current = { onCredential, onError };
@@ -58,7 +60,7 @@ export default function GoogleSignIn({ onCredential, onError }) {
   return (
     <div className="google-block">
       <div ref={holder} className="google-btn-wrap" />
-      <div className="profile-divider">or</div>
+      <div className="profile-divider">{t("or")}</div>
     </div>
   );
 }

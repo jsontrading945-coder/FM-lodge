@@ -1,3 +1,4 @@
+import { useLang } from '../context/LanguageContext';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
@@ -11,6 +12,7 @@ const FALLBACK_PHOTOS = [
 ];
 
 export default function Hero() {
+  const { t } = useLang();
   const { hero_photos, location, slogan } = useSettings();
   const photos = hero_photos && hero_photos.length > 0 ? hero_photos : FALLBACK_PHOTOS;
   const [index, setIndex] = useState(0);
@@ -35,17 +37,17 @@ export default function Hero() {
       <div className="container hero-content">
         <p className="eyebrow hero-eyebrow">{location}</p>
         <h1 className="hero-title">
-          Welcome to <span>FM Lodge</span>
+          {t("Welcome to")} <span>FM Lodge</span>
         </h1>
         <p className="hero-sub">
-          {slogan}
+          {t(slogan)}
         </p>
         <div className="hero-actions">
           <Link to="/services" className="btn btn-primary">
-            Browse Rooms <ArrowRight size={16} />
+            {t("Browse Rooms")} <ArrowRight size={16} />
           </Link>
           <Link to="/about" className="btn btn-ghost hero-ghost">
-            About the lodge
+            {t("About the lodge")}
           </Link>
         </div>
       </div>

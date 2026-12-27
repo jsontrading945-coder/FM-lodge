@@ -1,3 +1,4 @@
+import { useLang } from '../context/LanguageContext';
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Sun, Moon, Menu, X, UserRound } from 'lucide-react';
@@ -14,6 +15,7 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
+  const { t, lang, toggleLang } = useLang();
   const { theme, toggleTheme } = useTheme();
   const { customer } = useCustomer();
   const [open, setOpen] = useState(false);
@@ -34,7 +36,7 @@ export default function Navbar() {
               className={({ isActive }) => `navbar-link ${isActive ? 'is-active' : ''}`}
               onClick={() => setOpen(false)}
             >
-              {link.label}
+              {t(link.label)}
             </NavLink>
           ))}
           <NavLink
@@ -43,7 +45,7 @@ export default function Navbar() {
             onClick={() => setOpen(false)}
           >
             <UserRound size={16} strokeWidth={2} />
-            {customer ? customer.customer_code : 'Profile'}
+            {customer ? customer.customer_code : t('Profile')}
           </NavLink>
         </nav>
 
@@ -54,6 +56,9 @@ export default function Navbar() {
             aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
           >
             {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+          </button>
+          <button className="theme-toggle lang-toggle" onClick={toggleLang} aria-label={t('Change language')}>
+            {lang === 'en' ? 'SW' : 'EN'}
           </button>
           <button className="navbar-burger" onClick={() => setOpen((o) => !o)} aria-label="Toggle menu">
             {open ? <X size={22} /> : <Menu size={22} />}

@@ -1,3 +1,4 @@
+import { useLang } from '../context/LanguageContext';
 import { useEffect, useState } from 'react';
 import { BedDouble, CupSoda, UtensilsCrossed, Heart } from 'lucide-react';
 import RoomCard from '../components/RoomCard';
@@ -13,6 +14,7 @@ const TABS = [
 ];
 
 export default function Services() {
+  const { t } = useLang();
   const [tab, setTab] = useState('rooms');
   const [rooms, setRooms] = useState([]);
   const [items, setItems] = useState([]);
@@ -44,14 +46,14 @@ export default function Services() {
   };
 
   const handleOrder = async (id) => {
-    const phone = window.prompt('Enter your phone number to place this order:');
+    const phone = window.prompt(t(t("Enter your phone number to place this order:")));
     if (!phone) return;
     try {
       const customer = await api.identifyCustomer({ phone_number: phone });
       await api.orderService(id, { customer_id: customer.id, quantity: 1 });
-      window.alert('Order placed! Our staff will bring it to you shortly.');
+      window.alert(t(t("Order placed! Our staff will bring it to you shortly.")));
     } catch (err) {
-      window.alert(err.message || 'Could not place the order. Please try again.');
+      window.alert(err.message || t(t("Could not place the order. Please try again.")));
     }
   };
 
@@ -59,30 +61,30 @@ export default function Services() {
     <div ref={containerRef}>
       <section className="page-banner">
         <div className="container">
-          <p className="eyebrow">What we offer</p>
-          <h1>Services at FM Lodge</h1>
+          <p className="eyebrow">{t("What we offer")}</p>
+          <h1>{t("Services at FM Lodge")}</h1>
         </div>
       </section>
 
       <section className="section services-section">
         <div className="container">
           <div className="services-tabs reveal">
-            {TABS.map((t) => (
+            {TABS.map((tb) => (
               <button
-                key={t.key}
-                className={`services-tab ${tab === t.key ? 'is-active' : ''}`}
-                onClick={() => setTab(t.key)}
+                key={tb.key}
+                className={`services-tab ${tab === tb.key ? 'is-active' : ''}`}
+                onClick={() => setTab(tb.key)}
               >
-                <t.icon size={16} /> {t.label}
+                <tb.icon size={16} /> {t(tb.label)}
               </button>
             ))}
           </div>
 
           {loading ? (
-            <p className="state-msg">Loading…</p>
+            <p className="state-msg">{t("Loading…")}</p>
           ) : tab === 'rooms' ? (
             rooms.length === 0 ? (
-              <p className="state-msg">No rooms available right now.</p>
+              <p className="state-msg">{t("No rooms available right now.")}</p>
             ) : (
               <div className="room-grid">
                 {rooms.map((room) => (
@@ -91,7 +93,7 @@ export default function Services() {
               </div>
             )
           ) : items.length === 0 ? (
-            <p className="state-msg">Nothing here yet.</p>
+            <p className="state-msg">{t("Nothing here yet.")}</p>
           ) : (
             <div className="service-grid">
               {items.map((item) => (
@@ -106,7 +108,7 @@ export default function Services() {
                       <Heart size={15} /> {item.likes_count}
                     </button>
                     <button className="btn btn-primary" onClick={() => handleOrder(item.id)}>
-                      Order Now
+                      {t("Order Now")}
                     </button>
                   </div>
                 </div>

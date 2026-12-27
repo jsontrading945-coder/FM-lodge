@@ -1,3 +1,4 @@
+import { useLang } from '../context/LanguageContext';
 import { useEffect, useState } from 'react';
 import { Newspaper } from 'lucide-react';
 import { api } from '../api';
@@ -5,6 +6,7 @@ import { useReveal } from '../hooks/useReveal';
 import './News.css';
 
 export default function News() {
+  const { t } = useLang();
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const containerRef = useReveal([posts]);
@@ -17,17 +19,17 @@ export default function News() {
     <div ref={containerRef}>
       <section className="page-banner">
         <div className="container">
-          <p className="eyebrow">Stay informed</p>
-          <h1>News &amp; Updates</h1>
+          <p className="eyebrow">{t("Stay informed")}</p>
+          <h1>{t("News & Updates")}</h1>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
           {loading ? (
-            <p className="state-msg">Loading…</p>
+            <p className="state-msg">{t("Loading…")}</p>
           ) : posts.length === 0 ? (
-            <p className="state-msg">No updates yet — check back soon.</p>
+            <p className="state-msg">{t("No updates yet — check back soon.")}</p>
           ) : (
             <div className="news-list">
               {posts.map((post) => (

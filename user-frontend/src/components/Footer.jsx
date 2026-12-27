@@ -1,8 +1,10 @@
+import { useLang } from '../context/LanguageContext';
 import { Phone, MapPin } from 'lucide-react';
 import { useSettings } from '../context/SettingsContext';
 import './Footer.css';
 
 export default function Footer() {
+  const { t } = useLang();
   const { footer_year, contact_phone, location } = useSettings();
   const year = footer_year || new Date().getFullYear();
 
@@ -13,7 +15,7 @@ export default function Footer() {
           <span className="navbar-brand-mark">FM</span>
           <div>
             <p className="footer-name">FM Lodge</p>
-            <p className="footer-tag">Rest well, stay well.</p>
+            <p className="footer-tag">{t("Rest well, stay well.")}</p>
           </div>
         </div>
 
@@ -22,7 +24,7 @@ export default function Footer() {
           <span><MapPin size={15} /> {location}</span>
         </div>
 
-        <p className="footer-copy">&copy; {year} FM Lodge. All rights reserved.</p>
+        <p className="footer-copy">&copy; {year} FM Lodge. {t("All rights reserved.")}</p>
       </div>
     </footer>
   );

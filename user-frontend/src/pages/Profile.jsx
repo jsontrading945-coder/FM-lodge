@@ -1,3 +1,4 @@
+import { useLang } from '../context/LanguageContext';
 import { useState } from 'react';
 import { UserRound, Phone, Mail, Lock, LogOut } from 'lucide-react';
 import { useCustomer } from '../context/CustomerContext';
@@ -6,6 +7,7 @@ import { useReveal } from '../hooks/useReveal';
 import './Profile.css';
 
 export default function Profile() {
+  const { t } = useLang();
   const { customer, identify, register, loginWithGoogle, logout } = useCustomer();
   const [phone, setPhone] = useState('');
   const [name, setName] = useState('');
@@ -59,8 +61,8 @@ export default function Profile() {
       <div ref={containerRef}>
         <section className="page-banner">
           <div className="container">
-            <p className="eyebrow">Your account</p>
-            <h1>Profile</h1>
+            <p className="eyebrow">{t("Your account")}</p>
+            <h1>{t("Profile")}</h1>
           </div>
         </section>
 
@@ -70,7 +72,7 @@ export default function Profile() {
               <div className="profile-avatar">
                 <UserRound size={28} />
               </div>
-              <h2>{customer.full_name || 'Guest'}</h2>
+              <h2>{customer.full_name || t(t("Guest"))}</h2>
               <p className="profile-code">ID: {customer.customer_code}</p>
 
               {customer.phone_number && (
@@ -85,7 +87,7 @@ export default function Profile() {
               )}
 
               <button className="btn btn-secondary profile-logout" onClick={logout}>
-                <LogOut size={15} /> Sign out
+                <LogOut size={15} /> {t("Sign out")}
               </button>
             </div>
           </div>
@@ -98,8 +100,8 @@ export default function Profile() {
     <div ref={containerRef}>
       <section className="page-banner">
         <div className="container">
-          <p className="eyebrow">Identify yourself</p>
-          <h1>Profile</h1>
+          <p className="eyebrow">{t("Identify yourself")}</p>
+          <h1>{t("Profile")}</h1>
         </div>
       </section>
 
@@ -111,10 +113,10 @@ export default function Profile() {
                 className={mode === 'identify' ? 'is-active' : ''}
                 onClick={() => setMode('identify')}
               >
-                Quick check-in
+                {t("Quick check-in")}
               </button>
               <button className={mode === 'register' ? 'is-active' : ''} onClick={() => setMode('register')}>
-                Create account
+                {t("Create account")}
               </button>
             </div>
 
@@ -123,43 +125,42 @@ export default function Profile() {
             {mode === 'identify' ? (
               <form onSubmit={handleIdentify}>
                 <p className="profile-form-hint">
-                  Creating an account is optional. Enter your phone number to get a guest ID and start
-                  ordering.
+                  {t("Creating an account is optional. Enter your phone number to get a guest ID and start ordering.")}
                 </p>
                 <label className="modal-field">
-                  <span><Phone size={14} /> Phone number</span>
+                  <span><Phone size={14} /> {t("Phone number")}</span>
                   <input type="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} />
                 </label>
                 <label className="modal-field">
-                  <span><UserRound size={14} /> Name (optional)</span>
+                  <span><UserRound size={14} /> {t("Name (optional)")}</span>
                   <input type="text" value={name} onChange={(e) => setName(e.target.value)} />
                 </label>
-                {error && <p className="modal-error">{error}</p>}
+                {error && <p className="modal-error">{t(error)}</p>}
                 <button className="btn btn-primary profile-submit" disabled={submitting}>
-                  {submitting ? 'Please wait…' : 'Continue'}
+                  {submitting ? t(t("Please wait…")) : t(t("Continue"))}
                 </button>
               </form>
             ) : (
               <form onSubmit={handleRegister}>
                 <label className="modal-field">
-                  <span><Phone size={14} /> Phone number</span>
+                  <span><Phone size={14} /> {t("Phone number")}</span>
                   <input type="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} />
                 </label>
                 <label className="modal-field">
-                  <span><UserRound size={14} /> Full name</span>
+                  <span><UserRound size={14} /> {t("Full name")}</span>
                   <input type="text" value={name} onChange={(e) => setName(e.target.value)} />
                 </label>
                 <label className="modal-field">
-                  <span><Mail size={14} /> Email</span>
+                  <span><Mail size={14} /> {t("Email")}</span>
                   <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
                 </label>
                 <label className="modal-field">
-                  <span><Lock size={14} /> Password</span>
+                  <span><Lock size={14} /> {t("Password")}</span>
                   <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
                 </label>
-                {error && <p className="modal-error">{error}</p>}
+                {error && <p className="modal-error">{t(error)}</p>}
                 <button className="btn btn-primary profile-submit" disabled={submitting}>
-                  {submitting ? 'Please wait…' : 'Create account'}
+                  {submitting ? t(t(t("Please wait…"))) : t('Create account')}
                 </button>
               </form>
             )}

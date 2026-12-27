@@ -1,3 +1,4 @@
+import { useLang } from '../context/LanguageContext';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Wifi, UtensilsCrossed, ShieldCheck } from 'lucide-react';
@@ -14,6 +15,7 @@ const HIGHLIGHTS = [
 ];
 
 export default function Home() {
+  const { t } = useLang();
   const [rooms, setRooms] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeRoom, setActiveRoom] = useState(null);
@@ -38,17 +40,17 @@ export default function Home() {
       <section className="section">
         <div className="container">
           <div className="section-head reveal">
-            <p className="eyebrow">Featured rooms</p>
-            <h2>Find your room for this stay</h2>
+            <p className="eyebrow">{t("Featured rooms")}</p>
+            <h2>{t("Find your room for this stay")}</h2>
             <p className="section-sub">
-              Real-time availability — see the price, like a room you fancy, and order it in one tap.
+              {t("Real-time availability — see the price, like a room you fancy, and order it in one tap.")}
             </p>
           </div>
 
           {loading ? (
-            <p className="state-msg">Loading rooms…</p>
+            <p className="state-msg">{t("Loading rooms…")}</p>
           ) : rooms.length === 0 ? (
-            <p className="state-msg">No rooms to show right now — please check back shortly.</p>
+            <p className="state-msg">{t("No rooms to show right now — please check back shortly.")}</p>
           ) : (
             <div className="room-grid">
               {rooms.map((room) => (
@@ -59,7 +61,7 @@ export default function Home() {
 
           <div className="section-cta reveal">
             <Link to="/services" className="btn btn-ghost">
-              See all rooms &amp; services <ArrowRight size={16} />
+              {t("See all rooms & services")} <ArrowRight size={16} />
             </Link>
           </div>
         </div>
@@ -73,8 +75,8 @@ export default function Home() {
                 <div className="highlight-icon">
                   <h.icon size={22} strokeWidth={1.8} />
                 </div>
-                <h3>{h.title}</h3>
-                <p>{h.desc}</p>
+                <h3>{t(h.title)}</h3>
+                <p>{t(h.desc)}</p>
               </div>
             ))}
           </div>

@@ -1,9 +1,11 @@
+import { useLang } from '../context/LanguageContext';
 import { useState, useEffect, useRef } from 'react';
 import { Heart, BedDouble } from 'lucide-react';
 import { api } from '../api';
 import './RoomCard.css';
 
 export default function RoomCard({ room, onOrder }) {
+  const { t } = useLang();
   const [photoIndex, setPhotoIndex] = useState(0);
   const [likes, setLikes] = useState(room.likes_count || 0);
   const [liked, setLiked] = useState(false);
@@ -32,7 +34,7 @@ export default function RoomCard({ room, onOrder }) {
   };
 
   const isFree = room.status === 'free';
-  const statusLabel = room.status === 'paid' ? 'Paid' : room.status === 'ordered' ? 'Ordered' : null;
+  const statusLabel = room.status === 'paid' ? t(t("Paid")) : room.status === 'ordered' ? t(t("Ordered")) : null;
 
   return (
     <article className="room-card reveal">
@@ -55,7 +57,7 @@ export default function RoomCard({ room, onOrder }) {
 
         {statusLabel && <span className={`room-status-badge room-status-${room.status}`}>{statusLabel}</span>}
 
-        <div className="room-card-pricetag">TZS {Number(room.price).toLocaleString()} / night</div>
+        <div className="room-card-pricetag">TZS {Number(room.price).toLocaleString()} / {t('night')}</div>
 
         {photos.length > 1 && (
           <div className="room-card-dots">
@@ -68,7 +70,7 @@ export default function RoomCard({ room, onOrder }) {
 
       <div className="room-card-body">
         <div className="room-card-heading">
-          <h3>Room No. {room.room_number}</h3>
+          <h3>{t("Room No.")} {room.room_number}</h3>
           <button
             className={`like-btn ${liked ? 'is-liked' : ''}`}
             onClick={handleLike}
@@ -85,7 +87,7 @@ export default function RoomCard({ room, onOrder }) {
           className={`btn ${isFree ? 'btn-primary' : 'btn-secondary'} room-card-cta`}
           onClick={() => onOrder(room)}
         >
-          {isFree ? 'Order Now' : 'Pre-order'}
+          {isFree ? t(t("Order Now")) : t(t("Pre-order"))}
         </button>
       </div>
     </article>
