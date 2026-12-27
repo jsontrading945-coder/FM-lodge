@@ -100,10 +100,10 @@ router.get('/rooms-overview', async (req, res) => {
 router.get('/profit', async (req, res) => {
   try {
     const roomRevenue = await pool.query(
-      `SELECT COALESCE(SUM(total_price), 0) AS total FROM orders WHERE status IN ('paid', 'completed')`
+      `SELECT COALESCE(SUM(total_price), 0) AS total FROM orders WHERE status IN ('paid', 'completed') AND NOT revenue_reset`
     );
     const serviceRevenue = await pool.query(
-      `SELECT COALESCE(SUM(total_price), 0) AS total FROM service_orders WHERE status = 'paid'`
+      `SELECT COALESCE(SUM(total_price), 0) AS total FROM service_orders WHERE status = 'paid' AND NOT revenue_reset`
     );
     res.json({
       room_revenue: Number(roomRevenue.rows[0].total),
@@ -151,6 +151,55 @@ router.get('/activity', async (req, res) => {
     res.json((await pool.query('SELECT * FROM activity_log ORDER BY id DESC LIMIT 200')).rows);
   } catch {
     res.status(500).json({ error: 'Failed to load activity' });
+  }
+});
+
+router.post('/reset-revenue', async (req, res) => {
+  try {
+    await pool.query(`
+      WITH o AS (UPDATE orders SET revenue_reset = TRUE
+          WHERE status IN ('paid','completed') AND NOT revenue_reset RETURNING total_price),
+        s AS (UPDATE service_orders SET revenue_reset = TRUE
+          WHERE status = 'paid' AND NOT revenue_reset RETURNING total_price)
+      INSERT INTO history (summary)
+      SELECT 'Revenue reset. Total was TZS ' || SUM(total_price)
+      FROM (SELECT * FROM o UNION ALL SELECT * FROM s) x HAVING SUM(total_price) > 0`);
+    res.json({ ok: true });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Could not reset revenue' });
+  }
+});
+
+router.delete('/rejected/:id', async (req, res) => {
+  try {
+    await pool.query(`
+      WITH gone AS (DELETE FROM approval_requests WHERE id = $1 AND status = 'rejected' RETURNING *)
+      INSERT INTO history (summary)
+      SELECT 'Rejected ' || replace(request_type, '_', ' ') || ', room ' ||
+        COALESCE(payload->>'room_number', (SELECT room_number FROM rooms WHERE id = gone.target_id), '?') ||
+        COALESCE(', TZS ' || (payload->>'price'), '') FROM gone`, [req.params.id]);
+    res.json({ ok: true });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Could not delete request' });
+  }
+});
+
+router.get('/history', async (req, res) => {
+  try {
+    res.json((await pool.query('SELECT * FROM history ORDER BY id DESC')).rows);
+  } catch {
+    res.status(500).json({ error: 'Could not load history' });
+  }
+});
+
+router.delete('/history/:id', async (req, res) => {
+  try {
+    await pool.query('DELETE FROM history WHERE id = $1', [req.params.id]);
+    res.json({ ok: true });
+  } catch {
+    res.status(500).json({ error: 'Could not delete' });
   }
 });
 

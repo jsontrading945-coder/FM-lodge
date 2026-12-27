@@ -59,7 +59,9 @@ app.use(async (req, res, next) => {
        UNION ALL SELECT r.room_number, c.full_name, c.phone_number FROM orders o
          LEFT JOIN rooms r ON r.id = o.room_id LEFT JOIN customers c ON c.id = o.customer_id WHERE o.id::text = $1
        UNION ALL SELECT NULL, COALESCE(f.sender_name, c.full_name), COALESCE(f.sender_phone, c.phone_number)
-         FROM feedback f LEFT JOIN customers c ON c.id = f.customer_id WHERE f.id::text = $1`, [id]) : null;
+         FROM feedback f LEFT JOIN customers c ON c.id = f.customer_id WHERE f.id::text = $1
+       UNION ALL SELECT COALESCE(a.payload->>'room_number', rm.room_number), NULL, NULL
+         FROM approval_requests a LEFT JOIN rooms rm ON rm.id = a.target_id WHERE a.id::text = $1`, [id]) : null;
     const info = found?.rows[0] || {};
     res.on('finish', () => {
       if (res.statusCode >= 300) return;

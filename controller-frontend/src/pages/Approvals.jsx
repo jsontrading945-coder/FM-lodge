@@ -68,6 +68,7 @@ export default function Approvals() {
                 <th>Details</th>
                 <th>Submitted</th>
                 {filter === 'pending' && <th>Actions</th>}
+                {filter === 'rejected' && <th>Actions</th>}
               </tr>
             </thead>
             <tbody>
@@ -90,6 +91,13 @@ export default function Approvals() {
                         <X size={14} /> Reject
                       </button>
                     </td>
+                  )}
+                  {filter === 'rejected' && (
+                    <td><button className="btn btn-outline btn-sm" onClick={async () => {
+                      if (!window.confirm('Delete this request?')) return;
+                      try { await api.deleteRejected(req.id); load(filter); }
+                      catch (e) { window.alert(e.message); }
+                    }}>Delete</button></td>
                   )}
                 </tr>
               ))}

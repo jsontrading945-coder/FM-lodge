@@ -52,6 +52,11 @@ export default function Overview() {
               <div className="stat-icon"><Wallet size={20} /></div>
               <p className="stat-value">{profit ? Number(profit.total_revenue).toLocaleString() : 0}</p>
               <p className="stat-label">Total revenue (TZS)</p>
+              <button className="btn btn-outline btn-sm" onClick={async () => {
+                if (!window.confirm('Reset total revenue to zero?')) return;
+                try { await api.resetRevenue(); window.location.reload(); }
+                catch (e) { window.alert(e.message); }
+              }}>Reset</button>
             </div>
             <div className="card stat-card">
               <div className="stat-icon"><ShieldCheck size={20} /></div>

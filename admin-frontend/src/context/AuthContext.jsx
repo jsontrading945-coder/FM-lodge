@@ -26,7 +26,7 @@ export function AuthProvider({ children }) {
       try {
         const stored = storage.getItem('fm_staff_account');
         const token = storage.getItem('fm_staff_token');
-        if (stored && token) setAccount(JSON.parse(stored));
+        if (stored && token && JSON.parse(stored).role === 'admin') setAccount(JSON.parse(stored));
       } catch {
         try {
           storage.removeItem('fm_staff_account');
@@ -50,6 +50,7 @@ export function AuthProvider({ children }) {
 
   const login = async (username, password) => {
     const result = await api.login(username, password);
+    if (result.account.role !== 'admin') throw new Error('Please sign in with an admin account');
     updateSession(result.token, result.account);
     return result.account;
   };

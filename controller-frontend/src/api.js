@@ -73,5 +73,9 @@ export const api = {
   getProfit: () => request('/controller/profit'),
   getTraffic: () => request('/controller/traffic'),
   getFeedback: () => request('/controller/feedback'),
+  resetRevenue: () => request('/controller/reset-revenue', { method: 'POST' }),
+  getHistory: () => request('/controller/history'),
+  deleteHistory: (id) => request(`/controller/history/${id}`, { method: 'DELETE' }),
+  deleteRejected: (id) => request(`/controller/rejected/${id}`, { method: 'DELETE' }),
   getActivity: () => request('/controller/activity'),
 };

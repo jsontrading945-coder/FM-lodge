@@ -12,6 +12,7 @@ const LINKS = [
   { to: '/approvals', label: 'Approvals', icon: ShieldCheck },
   { to: '/rooms', label: 'Room status', icon: BedDouble },
   { to: '/reports', label: 'Reports', icon: BarChart3 },
+  { to: '/history', label: 'History', icon: BarChart3 },
   { to: '/activity', label: 'Activity', icon: ClipboardList },
   { to: '/admins', label: 'Manage admins', icon: Users },
 ];

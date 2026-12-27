@@ -10,6 +10,7 @@ import Reports from './pages/Reports';
 import ManageAdmins from './pages/ManageAdmins';
 import Account from './pages/Account';
 import Activity from './pages/Activity';
+import History from './pages/History';
 
 export default function App() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
         <Route path="/reports" element={<Reports />} />
         <Route path="/admins" element={<ManageAdmins />} />
         <Route path="/activity" element={<Activity />} />
+        <Route path="/history" element={<History />} />
         <Route path="/account" element={<Account />} />
       </Route>
     </Routes>
