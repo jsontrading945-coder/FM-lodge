@@ -192,3 +192,9 @@ CREATE TABLE IF NOT EXISTS media (
   public_id TEXT NOT NULL,
   created_at TIMESTAMPTZ DEFAULT now()
 );
+
+CREATE TABLE IF NOT EXISTS room_likes (
+  room_id UUID REFERENCES rooms(id) ON DELETE CASCADE,
+  customer_id UUID REFERENCES customers(id) ON DELETE CASCADE,
+  PRIMARY KEY (room_id, customer_id)
+);

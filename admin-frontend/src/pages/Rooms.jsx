@@ -6,7 +6,9 @@ import RoomFormModal from '../components/RoomFormModal';
 export default function Rooms() {
   const [rooms, setRooms] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [modal, setModal] = useState(null); // { mode: 'add' | 'edit' | 'price', room? }
+  const [modal, setModal] = useState(() =>
+    JSON.parse(localStorage.getItem('fm_room_draft') || '{}').open ? { mode: 'add' } : null
+  );
   const [toast, setToast] = useState('');
 
   const load = () => {

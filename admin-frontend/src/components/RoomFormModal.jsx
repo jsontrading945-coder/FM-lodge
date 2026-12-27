@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { X, Plus, Trash2 } from 'lucide-react';
 import { api } from '../api';
 import ImageUpload from './ImageUpload';
@@ -6,14 +6,26 @@ import ImageUpload from './ImageUpload';
 const MAX_PHOTOS = 7;
 
 export default function RoomFormModal({ mode, room, onClose, onDone }) {
-  const [roomNumber, setRoomNumber] = useState(room?.room_number || '');
-  const [price, setPrice] = useState(room?.price || '');
-  const [description, setDescription] = useState(room?.description || '');
+  const draft = mode === 'add' ? JSON.parse(localStorage.getItem('fm_room_draft') || '{}') : {};
+  const [roomNumber, setRoomNumber] = useState(draft.roomNumber || room?.room_number || '');
+  const [price, setPrice] = useState(draft.price || room?.price || '');
+  const [description, setDescription] = useState(draft.description || room?.description || '');
   const [photoUrls, setPhotoUrls] = useState(
-    room?.photo_urls && room.photo_urls.length > 0 ? room.photo_urls : ['']
+    draft.photoUrls || (room?.photo_urls?.length > 0 ? room.photo_urls : [''])
   );
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (mode === 'add')
+      localStorage.setItem('fm_room_draft', JSON.stringify({ open: true, roomNumber, price, description, photoUrls }));
+  }, [mode, roomNumber, price, description, photoUrls]);
+
+  const close = () => {
+    if (mode === 'add')
+      localStorage.setItem('fm_room_draft', JSON.stringify({ open: false, roomNumber, price, description, photoUrls }));
+    onClose();
+  };
 
   const titles = {
     add: 'Add a new room',
@@ -53,6 +65,7 @@ export default function RoomFormModal({ mode, room, onClose, onDone }) {
           description,
           photo_urls: cleanedPhotos,
         });
+        localStorage.removeItem('fm_room_draft');
         onDone('New room submitted for controller approval.');
       } else if (mode === 'edit') {
         await api.updateRoom(room.id, {
@@ -72,9 +85,9 @@ export default function RoomFormModal({ mode, room, onClose, onDone }) {
   };
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div className="modal-overlay" onClick={mode === 'add' ? undefined : onClose}>
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close" onClick={onClose} aria-label="Close">
+        <button className="modal-close" onClick={close} aria-label="Close">
           <X size={18} />
         </button>
         <h3 className="modal-title">{titles[mode]}</h3>

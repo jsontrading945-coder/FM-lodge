@@ -17,7 +17,7 @@ async function request(path, options = {}) {
 export const api = {
   getRooms: () => request('/rooms'),
   getRoom: (id) => request(`/rooms/${id}`),
-  likeRoom: (id) => request(`/rooms/${id}/like`, { method: 'POST' }),
+  likeRoom: (id, token) => request(`/rooms/${id}/like`, { method: 'POST', headers: { Authorization: `Bearer ${token}` } }),
 
   getServices: (category) => request(`/services${category ? `?category=${category}` : ''}`),
   likeService: (id) => request(`/services/${id}/like`, { method: 'POST' }),

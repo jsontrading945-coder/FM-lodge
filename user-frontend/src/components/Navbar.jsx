@@ -1,15 +1,16 @@
 import { useLang } from '../context/LanguageContext';
-import { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
 import { Sun, Moon, Menu, X, UserRound } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useCustomer } from '../context/CustomerContext';
+import { api } from '../api';
 import './Navbar.css';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
-  { to: '/services', label: 'Services' },
+  { to: '/services', label: 'Rooms' },
   { to: '/news', label: 'News & Updates' },
   { to: '/contact', label: 'Contact' },
 ];
@@ -19,6 +20,16 @@ export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const { customer } = useCustomer();
   const [open, setOpen] = useState(false);
+  const [dot, setDot] = useState(false);
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (!customer?.token) return setDot(false);
+    api.myMessages(customer.token).then((list) => {
+      const replies = list.filter((m) => m.admin_response).length;
+      if (pathname === '/profile') localStorage.setItem('fm_seen', replies);
+      setDot(replies > Number(localStorage.getItem('fm_seen') || 0));
+    }).catch(() => {});
+  }, [pathname, customer?.token]);
 
   return (
     <header className="navbar">
@@ -46,6 +57,7 @@ export default function Navbar() {
           >
             <UserRound size={16} strokeWidth={2} />
             {customer ? customer.customer_code : t('Profile')}
+            {dot && <span style={{ display: 'inline-block', width: 9, height: 9, borderRadius: '50%', background: 'red' }} />}
           </NavLink>
         </nav>
 
@@ -62,6 +74,7 @@ export default function Navbar() {
           </button>
           <button className="navbar-burger" onClick={() => setOpen((o) => !o)} aria-label="Toggle menu">
             {open ? <X size={22} /> : <Menu size={22} />}
+            {dot && <span style={{ display: 'inline-block', width: 9, height: 9, borderRadius: '50%', background: 'red' }} />}
           </button>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { useLang } from '../context/LanguageContext';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Wifi, UtensilsCrossed, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Wifi, ShieldCheck } from 'lucide-react';
 import Hero from '../components/Hero';
 import RoomCard from '../components/RoomCard';
 import OrderModal from '../components/OrderModal';
@@ -10,7 +10,7 @@ import { useReveal } from '../hooks/useReveal';
 
 const HIGHLIGHTS = [
   { icon: Wifi, title: 'Free high-speed Wi-Fi', desc: 'Stay connected in every room and common area.' },
-  { icon: UtensilsCrossed, title: 'Room service, day or night', desc: 'Order food and drinks straight to your room.' },
+
   { icon: ShieldCheck, title: '24-hour front desk', desc: 'Help is always one call away, whatever the hour.' },
 ];
 
@@ -61,7 +61,7 @@ export default function Home() {
 
           <div className="section-cta reveal">
             <Link to="/services" className="btn btn-ghost">
-              {t("See all rooms & services")} <ArrowRight size={16} />
+              {t("See all rooms")} <ArrowRight size={16} />
             </Link>
           </div>
         </div>

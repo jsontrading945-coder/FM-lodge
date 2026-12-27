@@ -15,7 +15,7 @@ export default function Approvals() {
 
   const load = (status) => {
     setLoading(true);
-    api.getApprovals(status).then(setRequests).catch(() => setRequests([])).finally(() => setLoading(false));
+    api.getApprovals(status).then(setRequests).catch((err) => { setRequests([]); window.alert(err.message); }).finally(() => setLoading(false));
   };
 
   useEffect(() => load(filter), [filter]);

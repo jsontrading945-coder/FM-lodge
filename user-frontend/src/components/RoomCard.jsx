@@ -1,5 +1,7 @@
 import { useLang } from '../context/LanguageContext';
 import { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useCustomer } from '../context/CustomerContext';
 import { Heart, BedDouble } from 'lucide-react';
 import { api } from '../api';
 import './RoomCard.css';
@@ -10,6 +12,8 @@ export default function RoomCard({ room, onOrder }) {
   const [likes, setLikes] = useState(room.likes_count || 0);
   const [liked, setLiked] = useState(false);
   const intervalRef = useRef(null);
+  const { customer } = useCustomer();
+  const navigate = useNavigate();
 
   const photos = room.photo_urls && room.photo_urls.length > 0 ? room.photo_urls : [];
 
@@ -23,13 +27,13 @@ export default function RoomCard({ room, onOrder }) {
   }, [photos.length]);
 
   const handleLike = async () => {
-    if (liked) return;
-    setLiked(true);
-    setLikes((l) => l + 1);
+    if (!customer?.token) return navigate('/profile');
     try {
-      await api.likeRoom(room.id);
+      const r = await api.likeRoom(room.id, customer.token);
+      setLikes(r.likes_count);
+      setLiked(true);
     } catch {
-      // optimistic UI; silently keep the local increment
+      navigate('/profile');
     }
   };
 

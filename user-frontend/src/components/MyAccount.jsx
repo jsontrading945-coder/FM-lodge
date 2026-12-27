@@ -3,21 +3,11 @@ import { useCustomer } from '../context/CustomerContext';
 import { useLang } from '../context/LanguageContext';
 import { api } from '../api';
 
-const shrink = async (file) => {
-  const img = await createImageBitmap(file);
-  const side = Math.min(img.width, img.height);
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 200;
-  canvas.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 200, 200);
-  return canvas.toDataURL('image/jpeg', 0.8);
-};
-
 export default function MyAccount() {
   const { customer, updateProfile } = useCustomer();
   const { t } = useLang();
   const [name, setName] = useState(customer.full_name || '');
   const [password, setPassword] = useState('');
-  const [avatar, setAvatar] = useState('');
   const [note, setNote] = useState('');
   const [messages, setMessages] = useState([]);
 
@@ -30,7 +20,7 @@ export default function MyAccount() {
   const save = async (e) => {
     e.preventDefault();
     try {
-      await updateProfile({ full_name: name, password, avatar });
+      await updateProfile({ full_name: name, password });
       setPassword('');
       setNote(t('Saved'));
     } catch (err) {
@@ -49,10 +39,6 @@ export default function MyAccount() {
         <label className="modal-field">
           <span>{t('New password')}</span>
           <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
-        </label>
-        <label className="modal-field">
-          <span>{t('Profile picture')}</span>
-          <input type="file" accept="image/*" onChange={async (e) => e.target.files[0] && setAvatar(await shrink(e.target.files[0]))} />
         </label>
         <button className="btn btn-primary">{t('Save')}</button>
         {note && <p>{note}</p>}

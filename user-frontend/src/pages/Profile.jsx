@@ -72,9 +72,7 @@ export default function Profile() {
           <div className="container profile-card-wrap">
             <div className="profile-card reveal">
               <div className="profile-avatar">
-                {customer.avatar
-                  ? <img src={customer.avatar} alt="" style={{ width: '100%', height: '100%', borderRadius: '50%' }} />
-                  : <UserRound size={28} />}
+                <UserRound size={28} />
               </div>
               <h2>{customer.full_name || t(t("Guest"))}</h2>
               <p className="profile-code">ID: {customer.customer_code}</p>

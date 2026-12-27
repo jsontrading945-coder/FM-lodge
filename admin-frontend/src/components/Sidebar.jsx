@@ -1,7 +1,17 @@
-import { NavLink } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
 import { LayoutGrid, BedDouble, Users, ClipboardList, MessageSquare, Newspaper, SlidersHorizontal, LogOut, KeyRound, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { api } from '../api';
 import './Sidebar.css';
+
+const loadDots = async () => {
+  const [orders, feedback] = await Promise.all([api.getOrders(), api.getFeedback()]);
+  return {
+    '/orders': orders.some((o) => o.status === 'ordered'),
+    '/feedback': feedback.some((f) => !f.admin_response),
+  };
+};
 
 const LINKS = [
   { to: '/', label: 'Overview', icon: LayoutGrid },
@@ -16,6 +26,14 @@ const LINKS = [
 
 export default function Sidebar({ isOpen, onClose }) {
   const { account, logout } = useAuth();
+  const [dots, setDots] = useState({});
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const check = () => loadDots().then(setDots).catch(() => {});
+    check();
+    const timer = setInterval(check, 30000);
+    return () => clearInterval(timer);
+  }, [pathname]);
 
   return (
     <>
@@ -44,6 +62,7 @@ export default function Sidebar({ isOpen, onClose }) {
             >
               <link.icon size={18} strokeWidth={1.8} />
               {link.label}
+              {dots[link.to] && <span style={{ width: 9, height: 9, borderRadius: '50%', background: 'red', marginLeft: 'auto' }} />}
             </NavLink>
           ))}
         </nav>
