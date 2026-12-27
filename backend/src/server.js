@@ -20,6 +20,7 @@ const { runMigration } = require('./db/migrate');
 const jwt = require('jsonwebtoken');
 const db = require('./config/db');
 const { JWT_SECRET } = require('./middleware/auth');
+const autoCheckout = require('./lib/autoCheckout');
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -52,16 +53,23 @@ app.use(async (req, res, next) => {
     const path = req.originalUrl.split('?')[0];
     const { password, new_password, current_password, ...details } = req.body || {};
     const id = path.match(/[0-9a-f-]{36}/)?.[0];
-    const found = id && await db.query(
-      `SELECT 'Room ' || room_number AS name FROM rooms WHERE id::text = $1
-       UNION ALL SELECT 'Order for room ' || COALESCE(r.room_number, '?') FROM orders o LEFT JOIN rooms r ON r.id = o.room_id WHERE o.id::text = $1
-       UNION ALL SELECT 'Message from ' || COALESCE(sender_name, 'guest') FROM feedback WHERE id::text = $1
-       UNION ALL SELECT 'Admin ' || username FROM staff_accounts WHERE id::text = $1`, [id]);
+    const me = await db.query('SELECT full_name FROM staff_accounts WHERE id = $1', [staff.id]);
+    const found = id ? await db.query(
+      `SELECT room_number::text AS room, NULL::text AS guest, NULL::text AS phone FROM rooms WHERE id::text = $1
+       UNION ALL SELECT r.room_number, c.full_name, c.phone_number FROM orders o
+         LEFT JOIN rooms r ON r.id = o.room_id LEFT JOIN customers c ON c.id = o.customer_id WHERE o.id::text = $1
+       UNION ALL SELECT NULL, COALESCE(f.sender_name, c.full_name), COALESCE(f.sender_phone, c.phone_number)
+         FROM feedback f LEFT JOIN customers c ON c.id = f.customer_id WHERE f.id::text = $1`, [id]) : null;
+    const info = found?.rows[0] || {};
     res.on('finish', () => {
       if (res.statusCode >= 300) return;
-      db.query('INSERT INTO activity_log (username, role, action, target, details) VALUES ($1,$2,$3,$4,$5)',
-        [staff.username, staff.role, `${req.method} ${path.replace(id, ':id')}`, found?.rows[0]?.name || null,
-          JSON.stringify(details).slice(0, 200)]).catch(console.error);
+      db.query(
+        `INSERT INTO activity_log (username, role, action, details, staff_name, room_number, guest_name, guest_phone)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,
+        [staff.username, staff.role, `${req.method} ${path.replace(id, ':id')}`, JSON.stringify(details).slice(0, 200),
+          me.rows[0]?.full_name || staff.username, info.room || details.room_number || null,
+          info.guest || null, info.phone || null]
+      ).catch(console.error);
     });
   } catch {
     // guests and signed-out visitors are not logged
@@ -75,6 +83,11 @@ app.get('/', (req, res) => {
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
+});
+
+app.use('/api', async (req, res, next) => {
+  await autoCheckout().catch(console.error);
+  next();
 });
 
 app.use('/api/rooms', roomsRoutes);

@@ -20,7 +20,7 @@ export default function Reports() {
   const chartData = profit
     ? [
         { name: 'Rooms', revenue: Number(profit.room_revenue) },
-        { name: 'Drinks & Food', revenue: Number(profit.service_revenue) },
+
       ]
     : [];
 

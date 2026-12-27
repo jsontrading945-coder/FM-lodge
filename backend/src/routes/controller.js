@@ -100,7 +100,7 @@ router.get('/rooms-overview', async (req, res) => {
 router.get('/profit', async (req, res) => {
   try {
     const roomRevenue = await pool.query(
-      `SELECT COALESCE(SUM(total_price), 0) AS total FROM orders WHERE status = 'paid'`
+      `SELECT COALESCE(SUM(total_price), 0) AS total FROM orders WHERE status IN ('paid', 'completed')`
     );
     const serviceRevenue = await pool.query(
       `SELECT COALESCE(SUM(total_price), 0) AS total FROM service_orders WHERE status = 'paid'`

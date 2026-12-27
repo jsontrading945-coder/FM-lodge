@@ -45,6 +45,7 @@ export default function Orders() {
                 <th>Total (TZS)</th>
                 <th>Status</th>
                 <th>Payment ID</th>
+                <th>Time out</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -60,6 +61,7 @@ export default function Orders() {
                     <span className={`status-pill status-${o.status}`}>{o.status}</span>
                   </td>
                   <td>{o.payment_code || '—'}</td>
+                  <td>{o.checked_out_at ? new Date(o.checked_out_at).toLocaleString() : '—'}</td>
                   <td className="cell-actions">
                     {o.status === 'ordered' && (
                       <button className="btn btn-success btn-sm" onClick={() => handlePay(o.id)}>

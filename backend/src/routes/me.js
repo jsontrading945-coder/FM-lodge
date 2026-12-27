@@ -47,6 +47,9 @@ router.delete('/', async (req, res) => {
     await pool.query('DELETE FROM room_likes WHERE customer_id = $1', id);
     await pool.query('UPDATE feedback SET sender_name = NULL, sender_phone = NULL WHERE customer_id = $1', id);
     await pool.query(
+      `UPDATE activity_log SET guest_name = NULL, guest_phone = NULL
+       WHERE guest_phone = (SELECT phone_number FROM customers WHERE id = $1)`, id);
+    await pool.query(
       `UPDATE customers SET full_name = NULL, phone_number = NULL, email = NULL, password_hash = NULL,
        google_id = NULL, avatar = NULL, has_account = FALSE WHERE id = $1`, id);
     res.json({ ok: true });

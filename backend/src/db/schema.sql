@@ -204,3 +204,9 @@ CREATE TABLE IF NOT EXISTS activity_log (
   username VARCHAR(50), role VARCHAR(20), action TEXT, target TEXT, details TEXT,
   created_at TIMESTAMPTZ DEFAULT now()
 );
+
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS checked_out_at TIMESTAMPTZ;
+ALTER TABLE activity_log ADD COLUMN IF NOT EXISTS staff_name VARCHAR(150);
+ALTER TABLE activity_log ADD COLUMN IF NOT EXISTS room_number VARCHAR(20);
+ALTER TABLE activity_log ADD COLUMN IF NOT EXISTS guest_name VARCHAR(150);
+ALTER TABLE activity_log ADD COLUMN IF NOT EXISTS guest_phone VARCHAR(30);

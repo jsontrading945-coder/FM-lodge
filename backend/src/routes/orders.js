@@ -94,7 +94,7 @@ router.patch('/:id/complete', requireAuth(['admin', 'controller']), async (req, 
   try {
     await client.query('BEGIN');
     const orderResult = await client.query(
-      `UPDATE orders SET status = 'completed' WHERE id = $1 RETURNING *`,
+      `UPDATE orders SET status = 'completed', checked_out_at = now() WHERE id = $1 RETURNING *`,
       [req.params.id]
     );
     if (orderResult.rows.length === 0) {
