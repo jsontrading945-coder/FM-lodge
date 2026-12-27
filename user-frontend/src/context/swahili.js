@@ -123,5 +123,8 @@ export default {
   "Enter your password to sign in": "Weka nenosiri ili uingie",
   "Password (only if you set one)": "Nenosiri (kama uliweka)",
   "Email (optional)": "Barua pepe (si lazima)",
-  "See replies on the Profile page using the same phone number.": "Ona majibu kwenye Wasifu kwa namba hiyo hiyo ya simu."
+  "See replies on the Profile page using the same phone number.": "Ona majibu kwenye Wasifu kwa namba hiyo hiyo ya simu.",
+  "Delete account": "Futa akaunti",
+  "Delete your account? This cannot be undone.": "Futa akaunti yako? Hatua hii haiwezi kutenduliwa.",
+  "You still have an active booking. Please contact the front desk.": "Bado una oda inayoendelea. Tafadhali wasiliana na mapokezi."
 };

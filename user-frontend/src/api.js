@@ -33,6 +33,7 @@ export const api = {
   updateMe: (token, payload) => request('/me', { method: 'PATCH', body: JSON.stringify(payload),
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` } }),
   myMessages: (token) => request('/me/messages', { headers: { Authorization: `Bearer ${token}` } }),
+  deleteMe: (token) => request('/me', { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } }),
 
   getSettings: () => request('/settings'),
   googleLogin: (credential) => request('/customers/google', { method: 'POST', body: JSON.stringify({ credential }) }),

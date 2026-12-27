@@ -146,4 +146,12 @@ router.get('/feedback', async (req, res) => {
   }
 });
 
+router.get('/activity', async (req, res) => {
+  try {
+    res.json((await pool.query('SELECT * FROM activity_log ORDER BY id DESC LIMIT 200')).rows);
+  } catch {
+    res.status(500).json({ error: 'Failed to load activity' });
+  }
+});
+
 module.exports = router;

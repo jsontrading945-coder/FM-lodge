@@ -198,3 +198,9 @@ CREATE TABLE IF NOT EXISTS room_likes (
   customer_id UUID REFERENCES customers(id) ON DELETE CASCADE,
   PRIMARY KEY (room_id, customer_id)
 );
+
+CREATE TABLE IF NOT EXISTS activity_log (
+  id SERIAL PRIMARY KEY,
+  username VARCHAR(50), role VARCHAR(20), action TEXT, target TEXT, details TEXT,
+  created_at TIMESTAMPTZ DEFAULT now()
+);

@@ -4,7 +4,7 @@ import { useLang } from '../context/LanguageContext';
 import { api } from '../api';
 
 export default function MyAccount() {
-  const { customer, updateProfile } = useCustomer();
+  const { customer, updateProfile, logout } = useCustomer();
   const { t } = useLang();
   const [name, setName] = useState(customer.full_name || '');
   const [password, setPassword] = useState('');
@@ -28,6 +28,16 @@ export default function MyAccount() {
     }
   };
 
+  const remove = async () => {
+    if (!window.confirm(t('Delete your account? This cannot be undone.'))) return;
+    try {
+      await api.deleteMe(customer.token);
+      logout();
+    } catch (err) {
+      setNote(t(err.message));
+    }
+  };
+
   return (
     <div style={{ textAlign: 'left', marginTop: 24 }}>
       <form onSubmit={save}>
@@ -43,6 +53,7 @@ export default function MyAccount() {
         <button className="btn btn-primary">{t('Save')}</button>
         {note && <p>{note}</p>}
       </form>
+      <button type="button" className="btn btn-secondary" onClick={remove}>{t('Delete account')}</button>
 
       <h3 style={{ marginTop: 24 }}>{t('My messages')}</h3>
       {messages.length === 0 && <p>{t('No messages yet.')}</p>}

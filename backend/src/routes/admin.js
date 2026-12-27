@@ -27,6 +27,14 @@ router.post('/rooms', async (req, res) => {
   }
 
   try {
+    const taken = await pool.query(
+      `SELECT 1 FROM rooms WHERE LOWER(TRIM(room_number)) = LOWER(TRIM($1))
+       UNION ALL SELECT 1 FROM approval_requests WHERE request_type = 'new_room' AND status = 'pending'
+       AND LOWER(TRIM(payload->>'room_number')) = LOWER(TRIM($1))`,
+      [String(room_number)]
+    );
+    if (taken.rows.length) return res.status(409).json({ error: `Room ${room_number} already exists or is waiting for approval` });
+
     const request = await pool.query(
       `INSERT INTO approval_requests (request_type, target_table, payload)
        VALUES ('new_room', 'rooms', $1) RETURNING *`,

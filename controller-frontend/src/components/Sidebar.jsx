@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { LayoutGrid, ShieldCheck, BedDouble, BarChart3, Users, LogOut, KeyRound, X } from 'lucide-react';
+import { LayoutGrid, ShieldCheck, BedDouble, BarChart3, Users, ClipboardList, LogOut, KeyRound, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../api';
 import './Sidebar.css';
@@ -12,6 +12,7 @@ const LINKS = [
   { to: '/approvals', label: 'Approvals', icon: ShieldCheck },
   { to: '/rooms', label: 'Room status', icon: BedDouble },
   { to: '/reports', label: 'Reports', icon: BarChart3 },
+  { to: '/activity', label: 'Activity', icon: ClipboardList },
   { to: '/admins', label: 'Manage admins', icon: Users },
 ];
 

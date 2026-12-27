@@ -73,4 +73,5 @@ export const api = {
   getProfit: () => request('/controller/profit'),
   getTraffic: () => request('/controller/traffic'),
   getFeedback: () => request('/controller/feedback'),
+  getActivity: () => request('/controller/activity'),
 };

@@ -9,6 +9,7 @@ import RoomStatus from './pages/RoomStatus';
 import Reports from './pages/Reports';
 import ManageAdmins from './pages/ManageAdmins';
 import Account from './pages/Account';
+import Activity from './pages/Activity';
 
 export default function App() {
   return (
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/rooms" element={<RoomStatus />} />
         <Route path="/reports" element={<Reports />} />
         <Route path="/admins" element={<ManageAdmins />} />
+        <Route path="/activity" element={<Activity />} />
         <Route path="/account" element={<Account />} />
       </Route>
     </Routes>

@@ -38,4 +38,22 @@ router.get('/messages', async (req, res) => {
   }
 });
 
+router.delete('/', async (req, res) => {
+  const id = [req.customerId];
+  try {
+    const open = await pool.query("SELECT 1 FROM orders WHERE customer_id = $1 AND status IN ('ordered','paid')", id);
+    if (open.rows.length) return res.status(409).json({ error: 'You still have an active booking. Please contact the front desk.' });
+    await pool.query('UPDATE rooms SET likes_count = GREATEST(likes_count - 1, 0) WHERE id IN (SELECT room_id FROM room_likes WHERE customer_id = $1)', id);
+    await pool.query('DELETE FROM room_likes WHERE customer_id = $1', id);
+    await pool.query('UPDATE feedback SET sender_name = NULL, sender_phone = NULL WHERE customer_id = $1', id);
+    await pool.query(
+      `UPDATE customers SET full_name = NULL, phone_number = NULL, email = NULL, password_hash = NULL,
+       google_id = NULL, avatar = NULL, has_account = FALSE WHERE id = $1`, id);
+    res.json({ ok: true });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Could not delete the account' });
+  }
+});
+
 module.exports = router;
