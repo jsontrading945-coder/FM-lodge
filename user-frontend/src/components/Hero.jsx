@@ -14,7 +14,7 @@ const FALLBACK_PHOTOS = [
 export default function Hero() {
   const { t } = useLang();
   const { hero_photos, location, slogan } = useSettings();
-  const photos = hero_photos && hero_photos.length > 0 ? hero_photos : FALLBACK_PHOTOS;
+  const photos = hero_photos === null ? [] : hero_photos.length > 0 ? hero_photos : FALLBACK_PHOTOS;
   const [index, setIndex] = useState(0);
 
   useEffect(() => {

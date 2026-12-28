@@ -1,10 +1,9 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { api } from '../api';
 
-// Used until (or if) the server answers, so the site never renders empty.
 const DEFAULTS = {
   slogan: 'Stay Close To Nature Sleep In Comfort',
-  hero_photos: [],
+  hero_photos: null, // null means the server has not answered yet
   footer_year: '',
   contact_phone: '+255 700 000 000',
   location: 'Mkonze, Dodoma, Tanzania',
@@ -12,13 +11,24 @@ const DEFAULTS = {
 
 const SettingsContext = createContext(DEFAULTS);
 
+const readSaved = () => {
+  try {
+    return JSON.parse(localStorage.getItem('fm_settings')) || {};
+  } catch {
+    return {};
+  }
+};
+
 export function SettingsProvider({ children }) {
-  const [settings, setSettings] = useState(DEFAULTS);
+  const [settings, setSettings] = useState(() => ({ ...DEFAULTS, ...readSaved() }));
 
   useEffect(() => {
     api
       .getSettings()
-      .then((s) => setSettings({ ...DEFAULTS, ...s }))
+      .then((s) => {
+        setSettings({ ...DEFAULTS, ...s });
+        try { localStorage.setItem('fm_settings', JSON.stringify(s)); } catch { /* storage is full or blocked */ }
+      })
       .catch(() => {});
   }, []);
 
