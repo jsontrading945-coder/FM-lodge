@@ -227,9 +227,9 @@ router.post('/reset-revenue', async (req, res) => {
 router.delete('/rejected/:id', async (req, res) => {
   try {
     await pool.query(`
-      WITH gone AS (DELETE FROM approval_requests WHERE id = $1 AND status = 'rejected' RETURNING *)
+      WITH gone AS (DELETE FROM approval_requests WHERE id = $1 AND status IN ('approved', 'rejected') RETURNING *)
       INSERT INTO history (summary)
-      SELECT 'Rejected ' || replace(request_type, '_', ' ') || ', room ' ||
+      SELECT initcap(status) || ' ' || replace(request_type, '_', ' ') || ', room ' ||
         COALESCE(payload->>'room_number', (SELECT room_number FROM rooms WHERE id = gone.target_id), '?') ||
         COALESCE(', TZS ' || (payload->>'price'), '') FROM gone`, [req.params.id]);
     res.json({ ok: true });

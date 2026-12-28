@@ -66,22 +66,22 @@ export default function Approvals() {
         <p className="state-msg">No {filter} requests.</p>
       ) : (
         <div className="card table-card">
-          {filter === 'rejected' && sel.bar((id) => api.deleteRejected(id), () => load(filter))}
+          {filter !== 'pending' && sel.bar((id) => api.deleteRejected(id), () => load(filter))}
           <table className="data-table">
             <thead>
               <tr>
-                {filter === 'rejected' && <th></th>}
+                {filter !== 'pending' && <th></th>}
                 <th>Type</th>
                 <th>Details</th>
                 <th>Submitted</th>
                 {filter === 'pending' && <th>Actions</th>}
-                {filter === 'rejected' && <th>Actions</th>}
+                {filter !== 'pending' && <th>Actions</th>}
               </tr>
             </thead>
             <tbody>
               {requests.map((req) => (
                 <tr key={req.id}>
-                  {filter === 'rejected' && <td>{sel.box(req.id)}</td>}
+                  {filter !== 'pending' && <td>{sel.box(req.id)}</td>}
                   <td className="cell-strong">{TYPE_LABELS[req.request_type] || req.request_type}</td>
                   <td>{describePayload(req)}</td>
                   <td>
@@ -100,7 +100,7 @@ export default function Approvals() {
                       </button>
                     </td>
                   )}
-                  {filter === 'rejected' && (
+                  {filter !== 'pending' && (
                     <td><button className="btn btn-outline btn-sm" onClick={async () => {
                       if (!window.confirm('Delete this request?')) return;
                       try { await api.deleteRejected(req.id); load(filter); }

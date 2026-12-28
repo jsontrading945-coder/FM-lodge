@@ -10,7 +10,7 @@ const NAMES = {
   'DELETE /api/admin/rooms/:id': 'Requested room removal',
   'PATCH /api/controller/approvals/:id/approve': 'Approved',
   'PATCH /api/controller/approvals/:id/reject': 'Rejected',
-  'DELETE /api/controller/rejected/:id': 'Deleted a rejected request',
+  'DELETE /api/controller/rejected/:id': 'Deleted a request record',
   'DELETE /api/controller/history/:id': 'Deleted a history entry',
   'POST /api/controller/reset-revenue': 'Reset revenue',
   'PATCH /api/feedback/:id/respond': 'Replied to a guest',
