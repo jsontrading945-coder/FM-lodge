@@ -34,12 +34,23 @@ export default function Activity() {
   const [rows, setRows] = useState([]);
   useEffect(() => { api.getActivity().then(setRows).catch((e) => window.alert(e.message)); }, []);
 
+  const remove = async (id) => {
+    if (!window.confirm('Delete this activity?')) return;
+    try {
+      await api.deleteActivity(id);
+      setRows((list) => list.filter((r) => r.id !== id));
+      window.alert('Activity deleted');
+    } catch (e) {
+      window.alert(e.message);
+    }
+  };
+
   return (
     <div className="fade-in">
       <div className="page-head"><h1>Activity</h1></div>
       <div className="card table-card">
         <table className="data-table">
-          <thead><tr><th>When</th><th>Who</th><th>Role</th><th>Action</th><th>Guest</th><th>Contact</th></tr></thead>
+          <thead><tr><th>When</th><th>Who</th><th>Role</th><th>Action</th><th>Guest</th><th>Contact</th><th></th></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.id}>
@@ -49,6 +60,7 @@ export default function Activity() {
                 <td>{describe(r.action)}{r.room_number ? `: room ${r.room_number}` : ''}</td>
                 <td>{r.guest_name || '—'}</td>
                 <td>{r.guest_phone || '—'}</td>
+                <td><button className="btn btn-outline btn-sm" onClick={() => remove(r.id)}>Delete</button></td>
               </tr>
             ))}
           </tbody>

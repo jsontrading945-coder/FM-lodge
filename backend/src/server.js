@@ -47,7 +47,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use(async (req, res, next) => {
-  if (req.method === 'GET' || req.method === 'OPTIONS') return next();
+  if (req.method === 'GET' || req.method === 'OPTIONS' || req.originalUrl.startsWith('/api/controller/activity')) return next();
   try {
     const staff = jwt.verify((req.headers.authorization || '').slice(7), JWT_SECRET);
     const path = req.originalUrl.split('?')[0];

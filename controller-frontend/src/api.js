@@ -78,4 +78,5 @@ export const api = {
   deleteHistory: (id) => request(`/controller/history/${id}`, { method: 'DELETE' }),
   deleteRejected: (id) => request(`/controller/rejected/${id}`, { method: 'DELETE' }),
   getActivity: () => request('/controller/activity'),
+  deleteActivity: (id) => request(`/controller/activity/${id}`, { method: 'DELETE' }),
 };

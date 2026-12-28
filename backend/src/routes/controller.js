@@ -186,6 +186,16 @@ router.get('/activity', async (req, res) => {
   }
 });
 
+router.delete('/activity/:id', async (req, res) => {
+  try {
+    await pool.query('DELETE FROM activity_log WHERE id = $1', [req.params.id]);
+    res.json({ ok: true });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Could not delete' });
+  }
+});
+
 router.post('/reset-revenue', async (req, res) => {
   try {
     await pool.query(`
