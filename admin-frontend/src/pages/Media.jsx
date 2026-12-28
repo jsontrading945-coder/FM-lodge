@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
 import ImageUpload, { uploadImage } from '../components/ImageUpload';
+import { useSelection } from '../components/Selection';
 
 export default function Media() {
   const [items, setItems] = useState([]);
   const [note, setNote] = useState('');
+  const sel = useSelection(items);
   const load = () => api.getMedia().then(setItems).catch((e) => setNote(e.message));
   useEffect(() => { load(); }, []);
 
@@ -22,10 +24,12 @@ export default function Media() {
     <div className="fade-in">
       <div className="page-head"><h1>Pictures</h1></div>
       <ImageUpload onUploaded={load} />
+      {sel.bar((id) => api.deleteMedia(id), load)}
       <p>{note}</p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 12 }}>
         {items.map((m) => (
           <div key={m.id} className="card" style={{ padding: 8 }}>
+            {sel.box(m.id)}
             <img src={m.url} alt="" style={{ width: '100%', height: 120, objectFit: 'cover' }} />
             <details>
               <summary style={{ listStyle: 'none', textAlign: 'right', cursor: 'pointer', fontSize: 22 }}>⋮</summary>

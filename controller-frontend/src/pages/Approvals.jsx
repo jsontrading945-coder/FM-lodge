@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Check, X, Clock } from 'lucide-react';
 import { api } from '../api';
+import { useSelection } from '../components/Selection';
 
 const TYPE_LABELS = {
   new_room: 'New room',
@@ -14,6 +15,7 @@ export default function Approvals() {
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('pending');
+  const sel = useSelection(requests);
 
   const load = (status) => {
     setLoading(true);
@@ -65,9 +67,11 @@ export default function Approvals() {
         <p className="state-msg">No {filter} requests.</p>
       ) : (
         <div className="card table-card">
+          {filter === 'rejected' && sel.bar((id) => api.deleteRejected(id), () => load(filter))}
           <table className="data-table">
             <thead>
               <tr>
+                {filter === 'rejected' && <th></th>}
                 <th>Type</th>
                 <th>Details</th>
                 <th>Submitted</th>
@@ -78,6 +82,7 @@ export default function Approvals() {
             <tbody>
               {requests.map((req) => (
                 <tr key={req.id}>
+                  {filter === 'rejected' && <td>{sel.box(req.id)}</td>}
                   <td className="cell-strong">{TYPE_LABELS[req.request_type] || req.request_type}</td>
                   <td>{describePayload(req)}</td>
                   <td>

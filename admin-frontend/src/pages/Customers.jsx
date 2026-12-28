@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { api } from '../api';
+import { useSelection } from '../components/Selection';
 
 export default function Customers() {
   const [inHouse, setInHouse] = useState([]);
@@ -19,6 +20,7 @@ export default function Customers() {
   }, []);
 
   const rows = tab === 'in-house' ? inHouse : all;
+  const sel = useSelection(rows);
 
   return (
     <div className="fade-in">
@@ -42,9 +44,11 @@ export default function Customers() {
         <p className="state-msg">Loading…</p>
       ) : (
         <div className="card table-card">
+          {tab === 'all' && sel.bar((id) => api.requestDelete('customer', id), () => {}, 'Request delete')}
           <table className="data-table">
             <thead>
               <tr>
+                {tab === 'all' && <th></th>}
                 <th>ID</th>
                 <th>Name</th>
                 <th>Phone</th>
@@ -57,6 +61,7 @@ export default function Customers() {
             <tbody>
               {rows.map((c) => (
                 <tr key={c.id}>
+                  {tab === 'all' && <td>{sel.box(c.id)}</td>}
                   <td className="cell-strong">{c.customer_code}</td>
                   <td>{c.full_name || '—'}</td>
                   <td>{c.phone_number}</td>

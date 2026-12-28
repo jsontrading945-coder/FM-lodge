@@ -78,6 +78,12 @@ router.patch('/approvals/:id/approve', async (req, res) => {
       await client.query(`UPDATE approval_requests SET payload = '{"label":"Deleted customer"}' WHERE id = $1`, [request.id]);
     }
 
+    if (['delete_order', 'delete_customer', 'remove_room'].includes(request.request_type)) {
+      await client.query('INSERT INTO history (summary) VALUES ($1)', [
+        `Approved: ${request.request_type.replace('_', ' ')}` + (payload.room_number ? `, room ${payload.room_number}` : ''),
+      ]);
+    }
+
     await client.query(
       `UPDATE approval_requests SET status = 'approved', reviewed_at = now() WHERE id = $1`,
       [req.params.id]
@@ -188,7 +194,12 @@ router.get('/activity', async (req, res) => {
 
 router.delete('/activity/:id', async (req, res) => {
   try {
-    await pool.query('DELETE FROM activity_log WHERE id = $1', [req.params.id]);
+    await pool.query(
+      `WITH gone AS (DELETE FROM activity_log WHERE id = $1 RETURNING *)
+       INSERT INTO history (summary)
+       SELECT 'Deleted activity: ' || COALESCE(staff_name, username) || ' (' || role || ')' ||
+         COALESCE(', room ' || room_number, '') || ', ' || to_char(created_at AT TIME ZONE 'Africa/Dar_es_Salaam', 'DD Mon HH24:MI')
+       FROM gone`, [req.params.id]);
     res.json({ ok: true });
   } catch (err) {
     console.error(err);

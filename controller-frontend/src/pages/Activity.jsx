@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
+import { useSelection } from '../components/Selection';
 
 const NAMES = {
   'POST /api/admin/rooms': 'Submitted a new room',
@@ -32,6 +33,7 @@ const describe = (action) => {
 
 export default function Activity() {
   const [rows, setRows] = useState([]);
+  const sel = useSelection(rows);
   useEffect(() => { api.getActivity().then(setRows).catch((e) => window.alert(e.message)); }, []);
 
   const remove = async (id) => {
@@ -49,11 +51,13 @@ export default function Activity() {
     <div className="fade-in">
       <div className="page-head"><h1>Activity</h1></div>
       <div className="card table-card">
+        {sel.bar((id) => api.deleteActivity(id), () => api.getActivity().then(setRows))}
         <table className="data-table">
-          <thead><tr><th>When</th><th>Who</th><th>Role</th><th>Action</th><th>Guest</th><th>Contact</th><th></th></tr></thead>
+          <thead><tr><th></th><th>When</th><th>Who</th><th>Role</th><th>Action</th><th>Guest</th><th>Contact</th><th></th></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.id}>
+                <td>{sel.box(r.id)}</td>
                 <td>{new Date(r.created_at).toLocaleString()}</td>
                 <td>{r.staff_name || r.username}</td>
                 <td>{r.role === 'admin' ? 'Admin' : 'Controller'}</td>

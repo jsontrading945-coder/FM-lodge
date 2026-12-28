@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
+import { useSelection } from '../components/Selection';
 
 export default function Orders() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const sel = useSelection(orders);
 
   const load = () => {
     setLoading(true);
@@ -35,9 +37,11 @@ export default function Orders() {
         <p className="state-msg">Loading orders…</p>
       ) : (
         <div className="card table-card">
+          {sel.bar((id) => api.requestDelete('order', id), load, 'Request delete')}
           <table className="data-table">
             <thead>
               <tr>
+                <th></th>
                 <th>Guest</th>
                 <th>Room</th>
                 <th>Type</th>
@@ -52,6 +56,7 @@ export default function Orders() {
             <tbody>
               {orders.map((o) => (
                 <tr key={o.id}>
+                  <td>{sel.box(o.id)}</td>
                   <td className="cell-strong">{o.customer_code}</td>
                   <td>{o.room_number ? `No. ${o.room_number}` : '—'}</td>
                   <td>{o.order_type === 'pre_order' ? 'Pre-order' : 'Order now'}</td>
