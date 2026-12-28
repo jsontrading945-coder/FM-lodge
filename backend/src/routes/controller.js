@@ -46,6 +46,38 @@ router.patch('/approvals/:id/approve', async (req, res) => {
       await client.query('DELETE FROM rooms WHERE id = $1', [request.target_id]);
     }
 
+    if (request.request_type === 'delete_order') {
+      const o = (await client.query('SELECT * FROM orders WHERE id = $1 FOR UPDATE', [request.target_id])).rows[0];
+      if (o?.status === 'paid') {
+        await client.query('ROLLBACK');
+        return res.status(409).json({ error: 'Check the guest out first' });
+      }
+      if (o) {
+        await client.query(
+          `UPDATE orders SET deleted_at = now(), status = CASE WHEN status = 'ordered' THEN 'cancelled' ELSE status END WHERE id = $1`,
+          [o.id]);
+        await client.query(
+          `UPDATE rooms SET status = 'free' WHERE id = $1
+           AND NOT EXISTS (SELECT 1 FROM orders WHERE room_id = $1 AND status IN ('ordered','paid'))`, [o.room_id]);
+      }
+    }
+    if (request.request_type === 'delete_customer') {
+      const id = [request.target_id];
+      const open = await client.query("SELECT 1 FROM orders WHERE customer_id = $1 AND status IN ('ordered','paid')", id);
+      if (open.rows.length) {
+        await client.query('ROLLBACK');
+        return res.status(409).json({ error: 'This customer has an active booking' });
+      }
+      await client.query('UPDATE rooms SET likes_count = likes_count - 1 WHERE id IN (SELECT room_id FROM room_likes WHERE customer_id = $1)', id);
+      await client.query('DELETE FROM room_likes WHERE customer_id = $1', id);
+      await client.query('UPDATE feedback SET sender_name = NULL, sender_phone = NULL WHERE customer_id = $1', id);
+      await client.query('UPDATE activity_log SET guest_name = NULL, guest_phone = NULL WHERE guest_phone = (SELECT phone_number FROM customers WHERE id = $1)', id);
+      await client.query(
+        `UPDATE customers SET full_name = NULL, phone_number = NULL, email = NULL, password_hash = NULL,
+         google_id = NULL, avatar = NULL, has_account = FALSE, deleted_at = now() WHERE id = $1`, id);
+      await client.query(`UPDATE approval_requests SET payload = '{"label":"Deleted customer"}' WHERE id = $1`, [request.id]);
+    }
+
     await client.query(
       `UPDATE approval_requests SET status = 'approved', reviewed_at = now() WHERE id = $1`,
       [req.params.id]

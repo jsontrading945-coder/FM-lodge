@@ -65,6 +65,7 @@ export const api = {
 
   getInHouseCustomers: () => request('/admin/customers'),
   getAllCustomers: () => request('/customers'),
+  requestDelete: (type, id) => request('/admin/deletions', json('POST', { type, id })),
 
   getOrders: () => request('/orders'),
   payOrder: (id) => request(`/orders/${id}/pay`, { method: 'PATCH' }),

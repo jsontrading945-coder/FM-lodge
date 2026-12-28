@@ -63,6 +63,11 @@ export default function Orders() {
                   <td>{o.payment_code || '—'}</td>
                   <td>{o.checked_out_at ? new Date(o.checked_out_at).toLocaleString() : '—'}</td>
                   <td className="cell-actions">
+                    <button className="btn btn-outline btn-sm" onClick={async () => {
+                      if (!window.confirm('Ask the controller to delete this order?')) return;
+                      try { await api.requestDelete('order', o.id); window.alert('Sent to controller'); }
+                      catch (e) { window.alert(e.message); }
+                    }}>Delete</button>
                     {o.status === 'ordered' && (
                       <button className="btn btn-success btn-sm" onClick={() => handlePay(o.id)}>
                         Mark paid

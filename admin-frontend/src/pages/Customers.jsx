@@ -51,6 +51,7 @@ export default function Customers() {
                 {tab === 'in-house' && <th>Room</th>}
                 {tab === 'in-house' && <th>Order status</th>}
                 {tab === 'all' && <th>Has account</th>}
+                {tab === 'all' && <th>Actions</th>}
               </tr>
             </thead>
             <tbody>
@@ -66,6 +67,13 @@ export default function Customers() {
                     </td>
                   )}
                   {tab === 'all' && <td>{c.has_account ? 'Yes' : 'No'}</td>}
+                  {tab === 'all' && (
+                    <td><button className="btn btn-outline btn-sm" onClick={async () => {
+                      if (!window.confirm('Ask the controller to delete this customer?')) return;
+                      try { await api.requestDelete('customer', c.id); window.alert('Sent to controller'); }
+                      catch (e) { window.alert(e.message); }
+                    }}>Delete</button></td>
+                  )}
                 </tr>
               ))}
             </tbody>

@@ -125,6 +125,7 @@ router.get('/', requireAuth(['admin', 'controller']), async (req, res) => {
       FROM orders o
       LEFT JOIN rooms r ON o.room_id = r.id
       LEFT JOIN customers c ON o.customer_id = c.id
+      WHERE o.deleted_at IS NULL
       ORDER BY o.created_at DESC
     `);
     res.json(result.rows);

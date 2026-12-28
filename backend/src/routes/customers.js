@@ -172,7 +172,7 @@ router.post('/register', async (req, res) => {
 // GET /api/customers - list (Admin use: see all customers currently in the hotel)
 router.get('/', requireAuth(['admin', 'controller']), async (req, res) => {
   try {
-    const result = await pool.query('SELECT id, customer_code, full_name, phone_number, email, has_account, created_at FROM customers ORDER BY created_at DESC');
+    const result = await pool.query('SELECT id, customer_code, full_name, phone_number, email, has_account, created_at FROM customers WHERE deleted_at IS NULL ORDER BY created_at DESC');
     res.json(result.rows);
   } catch (err) {
     console.error(err);

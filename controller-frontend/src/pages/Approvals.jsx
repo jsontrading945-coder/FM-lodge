@@ -6,6 +6,8 @@ const TYPE_LABELS = {
   new_room: 'New room',
   price_change: 'Price change',
   remove_room: 'Remove room',
+  delete_order: 'Delete order',
+  delete_customer: 'Delete customer',
 };
 
 export default function Approvals() {
@@ -21,7 +23,8 @@ export default function Approvals() {
   useEffect(() => load(filter), [filter]);
 
   const handleApprove = async (id) => {
-    await api.approve(id);
+    try { await api.approve(id); }
+    catch (e) { window.alert(e.message); }
     load(filter);
   };
 
@@ -35,6 +38,7 @@ export default function Approvals() {
     if (req.request_type === 'new_room') return `Room ${p.room_number} at TZS ${Number(p.price).toLocaleString()}/night`;
     if (req.request_type === 'price_change') return `New price: TZS ${Number(p.price).toLocaleString()}/night`;
     if (req.request_type === 'remove_room') return `Room ${p.room_number}`;
+    if (req.request_type.startsWith('delete_')) return p.label;
     return JSON.stringify(p);
   };
 

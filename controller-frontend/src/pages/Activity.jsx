@@ -3,6 +3,7 @@ import { api } from '../api';
 
 const NAMES = {
   'POST /api/admin/rooms': 'Submitted a new room',
+  'POST /api/admin/deletions': 'Requested a deletion',
   'PATCH /api/admin/rooms/:id/price': 'Requested a price change',
   'PATCH /api/admin/rooms/:id': 'Edited a room',
   'DELETE /api/admin/rooms/:id': 'Requested room removal',
@@ -14,6 +15,19 @@ const NAMES = {
   'PATCH /api/feedback/:id/respond': 'Replied to a guest',
   'PATCH /api/orders/:id/pay': 'Marked an order paid',
   'PATCH /api/orders/:id/complete': 'Checked out a guest',
+};
+
+const describe = (action) => {
+  if (NAMES[action]) return NAMES[action];
+  const [method, path = ''] = action.split(' ');
+  const things = {
+    media: 'a picture', admins: 'an admin account', news: 'a news post', rooms: 'a room',
+    history: 'a history entry', rejected: 'a rejected request', feedback: 'a message',
+    orders: 'an order', settings: 'settings', services: 'a service',
+  };
+  const key = path.split('/').reverse().find((part) => things[part]);
+  const verb = { DELETE: 'Deleted', POST: 'Added', PUT: 'Changed', PATCH: 'Updated' }[method] || 'Changed';
+  return `${verb} ${things[key] || 'something'}`;
 };
 
 export default function Activity() {
@@ -32,7 +46,7 @@ export default function Activity() {
                 <td>{new Date(r.created_at).toLocaleString()}</td>
                 <td>{r.staff_name || r.username}</td>
                 <td>{r.role === 'admin' ? 'Admin' : 'Controller'}</td>
-                <td>{NAMES[r.action] || r.action}{r.room_number ? `: room ${r.room_number}` : ''}</td>
+                <td>{describe(r.action)}{r.room_number ? `: room ${r.room_number}` : ''}</td>
                 <td>{r.guest_name || '—'}</td>
                 <td>{r.guest_phone || '—'}</td>
               </tr>

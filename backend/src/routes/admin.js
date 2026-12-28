@@ -107,6 +107,36 @@ router.delete('/rooms/:id', async (req, res) => {
 });
 
 // --- Customers currently in the hotel ---
+router.post('/deletions', async (req, res) => {
+  const { type, id } = req.body;
+  if (!['order', 'customer'].includes(type)) return res.status(400).json({ error: 'Unknown type' });
+  try {
+    const found = await pool.query(
+      type === 'order'
+        ? `SELECT 'Order: room ' || COALESCE(r.room_number, '?') || ', ' || COALESCE(c.full_name, c.phone_number, 'guest') AS label,
+             r.room_number, o.status = 'paid' AS blocked
+           FROM orders o LEFT JOIN rooms r ON r.id = o.room_id LEFT JOIN customers c ON c.id = o.customer_id WHERE o.id = $1`
+        : `SELECT customer_code || ' ' || COALESCE(full_name, '') || ' ' || COALESCE(phone_number, '') AS label, NULL AS room_number,
+             EXISTS (SELECT 1 FROM orders WHERE customer_id = c.id AND status IN ('ordered','paid')) AS blocked
+           FROM customers c WHERE id = $1`,
+      [id]
+    );
+    const item = found.rows[0];
+    if (!item) return res.status(404).json({ error: 'Not found' });
+    if (item.blocked) return res.status(409).json({ error: type === 'order' ? 'Check the guest out first' : 'This customer has an active booking' });
+    const waiting = await pool.query("SELECT 1 FROM approval_requests WHERE target_id = $1 AND status = 'pending'", [id]);
+    if (waiting.rows.length) return res.status(409).json({ error: 'Already waiting for approval' });
+    await pool.query(
+      `INSERT INTO approval_requests (request_type, target_table, target_id, payload) VALUES ($1, $2, $3, $4)`,
+      [`delete_${type}`, `${type}s`, id, { label: item.label, room_number: item.room_number }]
+    );
+    res.status(201).json({ ok: true });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Could not send the request' });
+  }
+});
+
 router.get('/customers', async (req, res) => {
   try {
     const result = await pool.query(`
