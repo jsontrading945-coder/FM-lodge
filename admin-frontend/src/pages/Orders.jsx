@@ -8,7 +8,6 @@ export default function Orders() {
   const sel = useSelection(orders);
 
   const load = () => {
-    setLoading(true);
     api.getOrders().then(setOrders).catch(() => setOrders([])).finally(() => setLoading(false));
   };
 

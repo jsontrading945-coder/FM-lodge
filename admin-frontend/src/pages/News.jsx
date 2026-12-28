@@ -12,7 +12,6 @@ export default function News() {
   const [submitting, setSubmitting] = useState(false);
 
   const load = () => {
-    setLoading(true);
     api.getNews().then(setPosts).catch(() => setPosts([])).finally(() => setLoading(false));
   };
 

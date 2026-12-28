@@ -12,7 +12,6 @@ export default function Rooms() {
   const [toast, setToast] = useState('');
 
   const load = () => {
-    setLoading(true);
     api.getRooms().then(setRooms).catch(() => setRooms([])).finally(() => setLoading(false));
   };
 

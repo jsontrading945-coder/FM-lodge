@@ -15,7 +15,6 @@ export default function ManageAdmins() {
   const [submitting, setSubmitting] = useState(false);
 
   const load = () => {
-    setLoading(true);
     api.getAdmins().then(setAdmins).catch(() => setAdmins([])).finally(() => setLoading(false));
   };
 

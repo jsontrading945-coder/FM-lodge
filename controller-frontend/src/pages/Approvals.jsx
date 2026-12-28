@@ -18,11 +18,10 @@ export default function Approvals() {
   const sel = useSelection(requests);
 
   const load = (status) => {
-    setLoading(true);
     api.getApprovals(status).then(setRequests).catch((err) => { setRequests([]); window.alert(err.message); }).finally(() => setLoading(false));
   };
 
-  useEffect(() => load(filter), [filter]);
+  useEffect(() => { setLoading(true); load(filter); }, [filter]);
 
   const handleApprove = async (id) => {
     try { await api.approve(id); }

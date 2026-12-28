@@ -8,7 +8,6 @@ export default function Feedback() {
   const [drafts, setDrafts] = useState({});
 
   const load = () => {
-    setLoading(true);
     api.getFeedback().then(setItems).catch(() => setItems([])).finally(() => setLoading(false));
   };
 

@@ -54,7 +54,7 @@ export default function Overview() {
               <p className="stat-label">Total revenue (TZS)</p>
               <button className="btn btn-outline btn-sm" onClick={async () => {
                 if (!window.confirm('Reset total revenue to zero?')) return;
-                try { await api.resetRevenue(); window.location.reload(); }
+                try { await api.resetRevenue(); setProfit(await api.getProfit()); }
                 catch (e) { window.alert(e.message); }
               }}>Reset</button>
             </div>
